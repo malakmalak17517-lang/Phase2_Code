@@ -63,24 +63,31 @@ Input* Output::CreateInput() const
 	return new Input(pWind);
 }
 
-//TODO
-int Output::GetCellStartX(const CellPosition & cellPos) const
+//done malak 
+int Output::GetCellStartX(const CellPosition& cellPos) const
 {
-	int x=0;
+	int x = 0;
+	x += cellPos.HCell() * UI.CellWidth;
 	return x;
 }
 
-//TODO
-int Output::GetCellStartY(const CellPosition & cellPos) const
+
+//Done malak
+int Output::GetCellStartY(const CellPosition& cellPos) const
 {
-	int x=0;
-	return x;
+	int y = 0;
+	y += UI.ToolBarHeight + cellPos.VCell() * UI.CellHeight;
+	return y;
 }
 
-//TODO
-void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
+//Done malak
+void Output::DrawCardNumber(const CellPosition& cellPos, int cardNum) const
 {
-	
+	int x = GetCellStartX(cellPos) + 15;
+	int y = GetCellStartY(cellPos) + 5;
+	pWind->SetPen(UI.CardNumColor, 3);
+	pWind->SetFont(UI.CardNumFont, BOLD, BY_NAME, "Consolas");
+	pWind->DrawInteger(x, y, cardNum);
 }
 
 void Output::ClearToolBar() const
@@ -109,32 +116,46 @@ void Output::ClearGridArea() const
 	}
 }
 
-//TODO
+//Done //4 //M.M
 void Output::CreateDesignModeToolBar() const
 {
 	UI.InterfaceMode = MODE_DESIGN;
 	ClearToolBar();
 
 	string MenuItemImages[DESIGN_ITM_COUNT];
-	
+
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
+	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
+	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
+	MenuItemImages[ITM_COPY_CARD] = "images\\Menu_CopyCard.jpg";
+	MenuItemImages[ITM_CUT_CARD] = "images\\Menu_CutCard.jpg";
+	MenuItemImages[ITM_PASTE_CARD] = "images\\Menu_PasteCard.jpg";
+	MenuItemImages[ITM_EDIT_CARD] = "images\\Menu_EditCard.jpg";
+	MenuItemImages[ITM_DELETE_GAME_OBJECT] = "images\\Menu_DeleteGameObject.jpg";
+	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
+	MenuItemImages[ITM_OPEN_GRID] = "images\\Menu_OpenGrid.jpg";
+	MenuItemImages[ITM_CANCEL] = "images\\Menu_Cancel.jpg";
 
-	for(int i = 0; i < DESIGN_ITM_COUNT; i++)
+	for (int i = 0; i < DESIGN_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
 
-//TODO
+//Done //5 //M.M
 void Output::CreatePlayModeToolBar() const
 {
 	UI.InterfaceMode = MODE_PLAY;
 	ClearToolBar();
 
 	string MenuItemImages[PLAY_ITM_COUNT];
-	
-	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
 
-	for(int i = 0; i < PLAY_ITM_COUNT; i++)
+	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
+	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
+	MenuItemImages[ITM_INPUT_DICE] = "images\\Menu_InputDice.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_NewGame.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
+
+	for (int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
 
@@ -146,10 +167,12 @@ void Output::PrintMessage(string msg) const
 	pWind->DrawString(10, UI.height - (int)(UI.StatusBarHeight / 1.4), msg);
 }
 
-//TODO
+//Done //6 //M.M
 void Output::PrintPlayersInfo(string info)
 {
-	
+	pWind->SetPen(UI.PlayerInfoColor);
+	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
+	pWind->DrawString((UI.width / 2 + 10), 0 + 15, info);
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
@@ -177,21 +200,22 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 
 	pWind->DrawInteger(x, y, cellNum);
 
-	//TODO uncomment the code
-	/*if (cardNum != -1)
-		DrawCardNumber(cellPos, cardNum);*/
-	
+	if (cardNum != -1)
+		DrawCardNumber(cellPos, cardNum);
 }
-//TODO DrawPlayer as small circle
-void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const
+//Done //8 //M.M
+void Output::DrawPlayer(const CellPosition& cellPos, int playerNum, color playerColor) const
 {
-	
+	pWind->SetPen(playerColor, 3);
+	pWind->SetBrush(playerColor);
+	pWind->DrawCircle(GetCellStartX(cellPos) + (UI.CellWidth / 4) + (((playerNum + 1 + 1) % 2) * (UI.CellWidth / 2)),
+		GetCellStartY(cellPos) + (UI.CellHeight / 4) + (((playerNum + 1) / 3) * (UI.CellHeight / 2)), 8, FILLED);
 }
-
-//TODO DrawElevator using an image
-void Output::DrawElevator(const CellPosition & elevCell) const
+//Done //9 //M.M
+void Output::DrawElevator(const CellPosition& elevCell) const
 {
-
+	pWind->DrawImage("images\\Menu_Elevator.jpg", GetCellStartX(elevCell) + 5, GetCellStartY(elevCell) + 2.5,
+		UI.ElevatorXOffset, UI.ElevatorYOffset);
 }
 
 Output::~Output()
