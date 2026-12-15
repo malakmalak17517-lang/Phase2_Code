@@ -94,19 +94,17 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
             switch (ObT)
             {
             case ELEVATOR:
+            {
                 Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
-                if (pObj)
-                {
-                    pObj->Save(OutFile);
-                }
+                if (pObj) pObj->Save(OutFile);
                 break;
+            }
             case CARD:
+            {
                 Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
-                if (pObj)
-                {
-                    pObj->Save(OutFile);
-                }
+                if (pObj) pObj->Save(OutFile);
                 break;
+            }
             default:
                 break;
             }
@@ -174,4 +172,18 @@ void Grid::PrintErrorMessage(string msg)
     int x, y;
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
+}
+// hossam new(added) 
+Elevator* Grid::HasElevator(const CellPosition& pos) const
+{
+    if (!pos.IsValidCell())
+        return NULL;
+    return CellList[pos.VCell()][pos.HCell()]->HasElevator();
+}
+
+Card* Grid::HasCard(const CellPosition& pos) const
+{
+    if (!pos.IsValidCell())
+        return NULL;
+    return CellList[pos.VCell()][pos.HCell()]->HasCard();
 }
