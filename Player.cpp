@@ -34,6 +34,7 @@ void Player::SetWallet(int wallet)
 	
 	this->wallet = wallet;
 	// Make any needed validations
+	//Done Malak
 }
 
 int Player::GetWallet() const
@@ -73,7 +74,7 @@ void Player::ClearDrawing(Output* pOut) const
 
 void Player::Move(Grid* pGrid, int diceNumber)
 {
-	//almost done, just need to add the apply function number 6(malak)
+	//almost done, just need to add the apply function number 6 (malak)
 
 
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
