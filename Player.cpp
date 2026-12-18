@@ -6,7 +6,8 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 {
 	this->pCell = pCell;
 	this->turnCount = 0;
-
+	skipTurns = 0;
+	totalCancelledTurns = 0;
 	// Make all the needed initialization or validations
 }
 
@@ -36,6 +37,46 @@ int Player::GetWallet() const
 int Player::GetTurnCount() const
 {
 	return turnCount;
+}
+
+int Player::GetSkipTurns() const
+{
+	return skipTurns;
+}
+
+void Player::SetSkipTurns(int turns)
+{
+	skipTurns = turns;
+}
+
+void Player::IncreamentSkipTurns()
+{
+	skipTurns++;
+}
+
+void Player::DecreamentSkipTurns()
+{
+	if (skipTurns > 0) skipTurns--;
+}
+
+bool Player::GetExtraTurnImmediate() const
+{
+	return ExtraTurnImmediate;
+}
+
+void Player::SetExtraTurnImmediate(bool ex)
+{
+	ExtraTurnImmediate = ex; 
+}
+
+int Player::GetTotalCancelledTurns() const
+{
+	return totalCancelledTurns;
+}
+
+void Player::SetTotalCancelledTurns(int val)
+{
+	totalCancelledTurns = val;
 }
 
 // ====== Drawing Functions ======

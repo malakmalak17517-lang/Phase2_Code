@@ -9,14 +9,15 @@ class Player
 
 	const int playerNum;   // the player number (from 0 to MaxPlayerCount-1)
 	                       // player number does NOT change after construction (const.)
-
+	int totalCancelledTurns; // cancelled turns
 	int stepCount;		   // step count which is the same as his cellNum: from 1 to NumVerticalCells*NumHorizontalCells
 	int wallet;		       // player's wallet (how many coins he has -- integer)
 	int justRolledDiceNum; // the current dice number which is just rolled by the player
 	int turnCount;         // a counter that starts with 0, is incremented with each dice roll
 	                       // and reset again when reached 3
 	                       // it is used to indicate when to move and when to add to your wallet
-	
+	bool ExtraTurnImmediate; // card 4
+	int skipTurns; // card 3 
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
@@ -25,14 +26,21 @@ public:
 
 	void SetCell(Cell * cell);		// A setter for the pCell
 	Cell* GetCell() const;			// A getter for the pCell
-
+	
 	void SetWallet(int wallet);		// A setter for the wallet
 	int GetWallet() const;			// a getter for the wallet
 
 	int GetTurnCount() const;		// A getter for the turnCount
 
 	///TODO: You can add setters and getters for data members here (if needed)
-
+	int GetSkipTurns() const;
+	void SetSkipTurns(int turns);
+	void IncreamentSkipTurns();
+	void DecreamentSkipTurns();
+	bool GetExtraTurnImmediate() const;
+	void SetExtraTurnImmediate(bool ex);
+	int GetTotalCancelledTurns() const;
+	void SetTotalCancelledTurns(int val);
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOut) const;			// Draws the Player's Circle on its current cell
