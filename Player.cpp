@@ -115,7 +115,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	if (endPos.GetCellNum() == NumHorizontalCells * NumVerticalCells) {
 		pGrid->SetEndGame(true);
 	}
-}
+} 
 
 void Player::AppendPlayerInfo(string & playersInfo) const
 {
