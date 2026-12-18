@@ -9,7 +9,6 @@ recharging” turn.
 */
 class CardThree : public Card
 {
-    int walletAmount; // Amount of coins to decrease
 
 public:
     CardThree(const CellPosition& pos);

@@ -16,27 +16,42 @@ void RollDiceAction::ReadActionParameters()
 
 void RollDiceAction::Execute()
 {
-		
+	Grid* pGrid = pManager->GetGrid();
+	Input* pIn = pGrid->GetInput();
+	Output* pOut = pGrid->GetOutput();
+
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 
 
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
-	
-	// -- If not ended, do the following --:
+	if (pGrid->GetEndGame()) {
+		pOut->PrintMessage("The game was ended!...");
+		return;
+	}
+	//  Get the "current" player from pGrid
+	Player* pPlayer = pGrid->GetCurrentPlayer();
+	if (pPlayer->GetSkipTurns() > 0) {
+		pGrid->PrintErrorMessage("you are banned from playing this turn. Click to continue...");
+		pPlayer->DecreamentSkipTurns();
+		pPlayer->SetTotalCancelledTurns(pPlayer->GetTotalCancelledTurns() + 1);
+		if (pPlayer->GetTotalCancelledTurns() >= 4 && pPlayer->GetTotalCancelledTurns() % 4 == 0) {
+			pPlayer->SetWallet(pPlayer->GetWallet() + 30);
+		}
+		pGrid->AdvanceCurrentPlayer();
+		return;
+	}
 
 	// 2- Generate a random number from 1 to 6 --> This step is done for you
 	srand((int)time(NULL)); // time is for different seed each run
 	int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
 
-	// 3- Get the "current" player from pGrid
-
 	// 4- Move the currentPlayer using function Move of class player
-
-	// 5- Advance the current player number of pGrid
-
-
+	pPlayer->Move(pGrid, diceNumber);
+	// 5- Advance the current player number of pGrid======
+	pGrid->AdvanceCurrentPlayer();
+	return;
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 }

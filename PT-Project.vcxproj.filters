@@ -205,11 +205,21 @@
     <ClCompile Include="CardEight.cpp">
       <Filter>Cards</Filter>
     </ClCompile>
-    <ClCompile Include="CardNine.cpp" />
-    <ClCompile Include="CardTen.cpp" />
-    <ClCompile Include="CardEleven.cpp" />
-    <ClCompile Include="CardTwelve.cpp" />
-    <ClCompile Include="CardThirteen.cpp" />
+    <ClCompile Include="CardEleven.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardNine.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardTen.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardThirteen.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardTwelve.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -344,11 +354,21 @@
     <ClInclude Include="CardEight.h">
       <Filter>Cards</Filter>
     </ClInclude>
-    <ClInclude Include="CardNine.h" />
-    <ClInclude Include="CardTen.h" />
-    <ClInclude Include="CardEleven.h" />
-    <ClInclude Include="CardTwelve.h" />
-    <ClInclude Include="CardThirteen.h" />
+    <ClInclude Include="CardEleven.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardNine.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardTen.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardThirteen.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardTwelve.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram2.cd" />
