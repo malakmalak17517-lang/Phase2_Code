@@ -36,7 +36,6 @@ void CardOne::Apply(Grid* pGrid, Player* pPlayer)
 void CardOne::Save(ofstream & OutFile)
 {
     OutFile << "1" << " " << position.GetCellNum()<< " " << walletAmount << endl;
-    
 }
 void CardOne::Load(ifstream & InFile)
 {

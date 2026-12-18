@@ -9,6 +9,7 @@ recharging” turn.
 */
 class CardThree : public Card
 {
+
 public:
     CardThree(const CellPosition& pos);
     virtual ~CardThree();
