@@ -48,6 +48,10 @@ int Player::GetTurnCount() const
 	return turnCount;
 }
 
+int Player::GetPlayerNumber() const
+{  return playerNum; 
+}
+
 int Player::GetSkipTurns() const
 {
 	return skipTurns;
