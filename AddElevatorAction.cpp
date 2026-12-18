@@ -37,9 +37,13 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
             CancelAction();
             return;
         }
+        if (y < UI.ToolBarHeight || y >= UI.height - UI.StatusBarHeight || x < 0 || x >= UI.width)
+        {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed out of the grid! Click on another cell Or Cancel the Action...");
+            continue;
+        }
         int v = (y - UI.ToolBarHeight) / UI.CellHeight;
-        int h = x / UI.CellWidth;
-        if (y < UI.ToolBarHeight) v = -1;
+        int h = x / UI.CellWidth
         CellPosition p(v, h);
         pos = p;
     
@@ -61,7 +65,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
        if( pos.VCell()==0 || pos.VCell() == 8)
        {
-           pGrid->PrintErrorMessage("Error: Source cell cannot be on first or last row! Click another cell...");
+           pGrid->PrintErrorMessage("Error: Elevator cannot be placed on first or last row! Click another cell...");
            continue;
        }
 
@@ -120,7 +124,7 @@ void AddElevatorAction::ReadActionParameters()
     while (!valid)
     {
         numTargets = pIn->GetInteger(pOut);
-        // actualNumberOftargetPositions = numTargets; i commented it (++ in next for loop )
+        
         if (numTargets < 1 || numTargets > 4) 
         {
             pOut->PrintMessage("Error: Number must be between 1 and 4! Enter again:");
@@ -160,8 +164,6 @@ void AddElevatorAction::Execute()
     {
         pTargetElevators[i] = new Elevator(targetPositions[i]);
     }
-
-    
     //3. Add them to cells in grid and assign them to the Source Elevator
     Grid* pGrid = pManager->GetGrid();
     pGrid->AddObjectToCell(pSourceElevator);

@@ -12,7 +12,8 @@ AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 AddCardAction::~AddCardAction()
 {
 }
-//Complete the function with all Card validation
+// hossam
+//Complete the function with all Card validation 
 void AddCardAction::getValidCell(CellPosition& pos)
 {
 	// Get pointers to Input / Output interfaces from Grid
@@ -31,45 +32,87 @@ void AddCardAction::getValidCell(CellPosition& pos)
 			CancelAction();
 			return;
 		}
-		CellPosition p(x, y);
+		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
+		int h = (x / UI.CellWidth);
+		CellPosition p(v , h);
 		pos = p;
 
-
-
-
+		if (!pos.IsValidCell()) {
+			pGrid->PrintErrorMessage("Error: Invalid Cell Position! Click on another cell or Cancel the Action...");
+			continue;
+		}
+		if (pos.GetCellNum() == 1)
+		{
+			pGrid->PrintErrorMessage("Error : You cannot add a Card in starting Cell #1! Try Again");
+			continue;
+		}
+		else if (pos.GetCellNum() == 99) {
+			pGrid->PrintErrorMessage("Error : You cannot add a Card in ending Cell #99! Try Again");
+			continue;
+		}
+		else if (pGrid->HasElevator(pos) != NULL) {
+			pGrid->PrintErrorMessage("Error : You cannot add a Card in the cell that contains an Elevator! Try Again");
+			continue;
+		}
+		else if (pGrid->HasCard(pos) != NULL) {
+			pGrid->PrintErrorMessage("Error : You cannot add a Card in the cell that contains a card! Try Again");
+			continue;
+		}
+		else if (y < UI.ToolBarHeight || y >= UI.height - UI.StatusBarHeight || x < 0 || x >= UI.width)
+		{
+			pGrid->PrintErrorMessage("Error: Invalid Cell Position! Click on another cell or Cancel the Action...");
+			continue;
+		}
+			
+			valid = true;
 	}
 
 
 }
+// done hossam
+// Implement this function as mentioned in the guideline steps (numbered below) below
 void AddCardAction::ReadActionParameters() 
 {	
-
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
-
-
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- Get a Pointer to the Input / Output Interfaces
+	Grid* pGrid = pManager->GetGrid();
+	Input* pIn = pGrid->GetInput();
+	Output* pOut = pGrid->GetOutput();
 	
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
-	
-	
+	pOut->PrintMessage("New Card : Click on its Source Cell...");
+	CellPosition pos;
+	getValidCell(pos);
+	if (!pos.IsValidCell()) return;
+
 	// 3- Read a correct "cardNumber" parameter and set its data member
-
+	pOut->PrintMessage("Enter the Number of the Card (1 to 13):");
+	int cardNum = 0;
+	bool valid = false;
+	while (!valid)
+	{
+		cardNum = pIn->GetInteger(pOut);
+		if (cardNum <1|| cardNum > 13)
+		{
+			pOut->PrintMessage("Error: Number must be between 1 and 13! Enter again:");
+			continue;
+		}
+		valid = true;
+	}
+	cardPosition = pos;
+	cardNumber = cardNum;
 	// 4- Clear status bar
+	pOut->ClearStatusBar();
 }
-
+// done hossam
+// Implement this function as mentioned in the guideline steps (numbered below) below
 void AddCardAction::Execute() 
 {
-
-	
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
-
-
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- The first line of any Action Execution is to read its parameter first
-	
+	ReadActionParameters();
 	// 2- Switch case on cardNumber data member and create the appropriate card object type
 	Card * pCard = NULL; // will point to the card object type
 	switch (cardNumber)
@@ -77,9 +120,42 @@ void AddCardAction::Execute()
 	case 1:
 		pCard = new CardOne(cardPosition);
 		break;
-
-		// A- Add the remaining cases
-
+	case 2:
+		pCard = new CardTwo(cardPosition);
+		break;
+	case 3:
+		pCard = new CardThree(cardPosition);
+		break;
+	case 4:
+		pCard = new CardFour(cardPosition);
+		break;
+	case 5:
+		pCard = new CardFive(cardPosition);
+		break;
+	case 6:
+		pCard = new CardSix(cardPosition);
+		break;
+	case 7:
+		pCard = new CardSeven(cardPosition);
+		break;
+	case 8:
+		pCard = new CardEight(cardPosition);
+		break;
+	case 9:
+		pCard = new CardNine(cardPosition);
+		break;
+	case 10:
+		pCard = new CardTen(cardPosition);
+		break;
+	case 11:
+		pCard = new CardEleven(cardPosition);
+		break;
+	case 12:
+		pCard = new CardTwelve(cardPosition);
+		break;
+	case 13:
+		pCard = new CardThirteen(cardPosition);
+		break;
 	}
 
 	// 3- if pCard is correctly set in the switch case (i.e. if pCard is pointing to an object -- NOT NULL)
@@ -96,4 +172,7 @@ void AddCardAction::Execute()
 
 	// Here, the card is created and added to the GameObject of its Cell, so we finished executing the AddCardAction
 
+}
+void AddCardAction::CancelAction() {
+	pManager->GetGrid()->GetOutput()->ClearStatusBar();
 }

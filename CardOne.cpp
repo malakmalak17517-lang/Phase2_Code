@@ -2,7 +2,7 @@
 
 CardOne::CardOne(const CellPosition & pos) : Card(pos), walletAmount(0)
 {
-  
+    cardNumber = 1;
 }
 
 CardOne::~CardOne()
@@ -22,7 +22,6 @@ void CardOne::ReadCardParameters(Grid * pGrid)
         pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
         walletAmount = pIn->GetInteger(pOut);
     }
-
     pOut->ClearStatusBar();
 }
 
