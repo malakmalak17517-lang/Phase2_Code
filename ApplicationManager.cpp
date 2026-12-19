@@ -6,11 +6,11 @@
 #include "AddCardAction.h"
 
 #include "RollDiceAction.h"
-//#include "CopyAction.h"
-// #include "EditAction.h"
-// #include "DeleteAction.h"
-// #include "SaveAction.h"
-// #include "OpenAction.h"
+#include "CopyCardAction.h"
+#include "EditCardAction.h"
+#include "DeleteGameObjectAction.h"
+#include "SaveGridAction.h"
+// #include "OpenGridAction.h"
 // #include "InputDiceAction.h"
 // #include "NewGameAction.h"
 

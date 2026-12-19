@@ -53,7 +53,7 @@ void CardTwelve::Apply(Grid* pGrid, Player* pPlayer) {
 			return;
 		}
 		pOut->PrintMessage("You have reached Card 12, Do you want to buy it (y/n)");
-		string answer = pIn->GetSrting(pOut);
+		string answer = pIn->GetString(pOut);
 		if (answer == "y" || answer == "Y")
 		{
 			pPlayer->SetWallet(pPlayer->GetWallet() - price);
