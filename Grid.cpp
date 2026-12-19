@@ -59,14 +59,13 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
     }
 }
 
-void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
+void Grid::UpdatePlayerCell(Player* player, const CellPosition& newPosition)
 {
     player->ClearDrawing(pOut);
     Cell* newCell = CellList[newPosition.VCell()][newPosition.HCell()];
     player->SetCell(newCell);
-    player->Draw(pOut);
+    RedrawAll();
 }
-
 Input* Grid::GetInput() const { return pIn; }
 Output* Grid::GetOutput() const { return pOut; }
 

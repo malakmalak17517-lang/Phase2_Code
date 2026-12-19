@@ -105,6 +105,7 @@ void Elevator::formElevatorsGroup()
 
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
+    if (pPlayer == NULL || pPlayer->GetCell() == NULL) return;
     // 1- Print a message "You have reached an Elevator. Click to continue..." and wait mouse click
     pGrid->PrintErrorMessage("You have reached an Elevator. Click to continue...");
 
@@ -116,7 +117,6 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     Cell* pTargetCell = targetElevatorsCells[randomIndex];
     if (pTargetCell == NULL)
         return;
-
     CellPosition currentPos = pPlayer->GetCell()->GetCellPosition();
     CellPosition targetPos = pTargetCell->GetCellPosition();
 
@@ -131,7 +131,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             string choice = pIn->GetString(pOut);
             pOut->ClearStatusBar();
 
-            if (choice == "y" || choice == "Y")
+            if (!choice.empty() && (choice[0] == 'y' || choice[0] == 'Y'))
             {
                 pPlayer->SetWallet(pPlayer->GetWallet() - 20);
                 pPlayer->SetTotalCancelledTurns(pPlayer->GetTotalCancelledTurns() + 1);
