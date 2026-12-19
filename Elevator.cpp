@@ -38,36 +38,81 @@ void Elevator::AddTargetElevatorCell(Cell* c)
 
 void Elevator::Draw(Output* pOut) const
 {
-    pOut->DrawElevator(gameObjectCell->GetCellPosition());
+    if (gameObjectCell != NULL)
+        pOut->DrawElevator(gameObjectCell->GetCellPosition());
+    else
+        pOut->DrawElevator(position);
 }
 
-//TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
+
 void Elevator::formElevatorsGroup()
 {
-    int j = 0;
-    
-        
-    
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        if (targetElevatorsCells[i] == NULL)
+            continue;
+
+        Elevator* pTarget = dynamic_cast<Elevator*>(targetElevatorsCells[i]->GetGameObject());
+        if (pTarget == NULL)
+            continue;
+
+        if (this->gameObjectCell != NULL)
+            pTarget->AddTargetElevatorCell(this->gameObjectCell);
+
+        for (int j = 0; j < actualNumofConnectedElevators; j++)
+        {
+            if (i != j && targetElevatorsCells[j] != NULL)
+            {
+                pTarget->AddTargetElevatorCell(targetElevatorsCells[j]);
+            }
+        }
+    }
 
 }
 
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
-    ///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
-    // Check Elevator Rules in phase 1 Document 
-    // 
-    // == Here are some guideline steps (numbered below) to implement this function ==
+    // 1- Print a message "You have reached an Elevator. Click to continue..." and wait mouse click
+    pGrid->PrintErrorMessage("You have reached an Elevator. Click to continue...");
 
-    // 1- Print a message "You have reached a Elevator. Click to continue ..." and wait mouse click
+    if (actualNumofConnectedElevators == 0)
+        return;
 
-    // 2- Apply the Elevator's effect by moving the player to the exit elevator Cell Position
-    //  --> Randomly pick one connected exit elevator
-    //  --> Apply Downward Bypass Fee Rule (20 coins) if the player has coins >= 20, if he refuses
-    //      to apply the rule or he does not have enough coins, move him to the downward exit elevator.
-    //  --> Apply the actual Mmvement to the chosen exit elevator cell grid.
-    //
-    // Review the "pGrid" functions and decide which function can be used for that
+    // 2- Randomly pick one connected exit elevator
+    int randomIndex = rand() % actualNumofConnectedElevators;
+    Cell* pTargetCell = targetElevatorsCells[randomIndex];
+    if (pTargetCell == NULL)
+        return;
 
+    CellPosition currentPos = pPlayer->GetCell()->GetCellPosition();
+    CellPosition targetPos = pTargetCell->GetCellPosition();
+
+    // 3- Apply Downward Bypass Fee Rule (20 coins) if moving downward and wallet >= 20
+    if (targetPos.GetCellNum() < currentPos.GetCellNum())
+    {
+        if (pPlayer->GetWallet() >= 20)
+        {
+            Output* pOut = pGrid->GetOutput();
+            Input* pIn = pGrid->GetInput();
+            pOut->PrintMessage("This elevator moves you downward. Pay 20 coins to bypass? (y/n)");
+            string choice = pIn->GetString(pOut);
+            pOut->ClearStatusBar();
+
+            if (choice == "y" || choice == "Y")
+            {
+                pPlayer->SetWallet(pPlayer->GetWallet() - 20);
+                pPlayer->SetTotalCancelledTurns(pPlayer->GetTotalCancelledTurns() + 1);
+                if (pPlayer->GetTotalCancelledTurns() >= 4 && pPlayer->GetTotalCancelledTurns() % 4 == 0)
+                {
+                    pPlayer->SetWallet(pPlayer->GetWallet() + 30);
+                }
+                return;
+            }
+        }
+    }
+
+    // 4- Apply the actual movement to the chosen exit elevator cell
+    pGrid->UpdatePlayerCell(pPlayer, targetPos);
 }
 void Elevator::Save(ofstream& OutFile)
 {
@@ -93,6 +138,7 @@ void Elevator::Save(ofstream& OutFile)
 }
 void Elevator::Load(ifstream& InFile)
 {
+    
 }
 int Elevator::getActualNumofConnectedElevators() const
 {
@@ -103,5 +149,3 @@ const Cell** Elevator::getTargetElevatorsCells() const
 {
     return (const Cell**)targetElevatorsCells;
 }
-
-//TODO: Complete all other class functions
