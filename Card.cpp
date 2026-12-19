@@ -12,3 +12,8 @@ void Card::Draw(Output* pOut) const
     pOut->DrawCell(position, cardNumber);
 }
 
+int Card::getcardNumber() const
+{
+    return cardNumber;
+}
+

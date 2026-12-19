@@ -48,6 +48,10 @@ public:
 
     ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
 
+    Card* GetFirstCardWithNumber(int cardNum) const;
+    void RedrawAll() const;   // Redraws all cells, cards, elevators, players
+
+
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
 

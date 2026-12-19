@@ -175,17 +175,46 @@ void Output::PrintPlayersInfo(string info)
 	pWind->DrawString((UI.width / 2 + 10), 0 + 15, info);
 }
 
-void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
+
+//void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
+//{
+//	int cellNum = cellPos.GetCellNum();
+//	int cellStartX = GetCellStartX(cellPos);
+//	int cellStartY = GetCellStartY(cellPos);
+//
+//	pWind->SetPen(UI.GridLineColor, 1);
+//	if (cardNum == -1)
+//		pWind->SetBrush(UI.CellColor_NoCard);
+//	else
+//		pWind->SetBrush(UI.CellColor_HasCard);
+//
+//	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
+//
+//	pWind->SetPen(UI.CellNumColor);
+//	pWind->SetFont(UI.CellNumFont, BOLD, BY_NAME, "Consolas");
+//
+//	int w = 0, h = 0;
+//	pWind->GetIntegerSize(w, h, cellNum);
+//
+//	int x = cellStartX + (UI.CellWidth - w - 3);
+//	int y = cellStartY + (UI.CellHeight - h - 3);
+//
+//	pWind->DrawInteger(x, y, cellNum);
+//
+//	if (cardNum != -1)
+//		DrawCardNumber(cellPos, cardNum);
+//}
+
+
+
+void Output::DrawCell(const CellPosition& cellPos, int cardNum, color cellColor) const
 {
 	int cellNum = cellPos.GetCellNum();
 	int cellStartX = GetCellStartX(cellPos);
 	int cellStartY = GetCellStartY(cellPos);
 
 	pWind->SetPen(UI.GridLineColor, 1);
-	if (cardNum == -1)
-		pWind->SetBrush(UI.CellColor_NoCard);
-	else
-		pWind->SetBrush(UI.CellColor_HasCard);
+	pWind->SetBrush(cellColor);
 
 	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
 
@@ -203,6 +232,15 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	if (cardNum != -1)
 		DrawCardNumber(cellPos, cardNum);
 }
+
+void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
+{
+	color cellColor = (cardNum == -1) ? UI.CellColor_NoCard : UI.CellColor_HasCard;
+	DrawCell(cellPos, cardNum, cellColor);
+}
+
+
+
 //Done //8 //M.M
 void Output::DrawPlayer(const CellPosition& cellPos, int playerNum, color playerColor) const
 {

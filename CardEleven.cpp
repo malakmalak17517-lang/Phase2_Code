@@ -1,116 +1,110 @@
 #include "CardEleven.h"
 #include "Grid.h"
 #include "UI_Info.h"
-#include"Player.h"
-CardEleven::CardEleven(const CellPosition& pos) : Card(pos), price(0), fees(0), owner(nullptr)
+#include "Player.h"
+
+Player* CardEleven::owner = NULL;
+int CardEleven::price = 0;
+int CardEleven::fees = 0;
+bool CardEleven::priceEntered = false;
+
+CardEleven::CardEleven(const CellPosition& pos) : Card(pos)
 {
-}
-
-void CardEleven::ReadCardParameters(Grid* pGrid)
-{
-	for (int i = 2; i < NumVerticalCells * NumHorizontalCells; ++i)//looping over all the cells to check if there is another card 11 to copy its parameters
-	{
-		CellPosition pos(i);
-		CardEleven* card = dynamic_cast<CardEleven*>(pGrid->HasCard(pos));
-		if (card && card != this)//if there is another card 11 and it is not this card, copy its parameters
-		{
-			price = card->price;
-			fees = card->fees;
-			return;//the function ends here and the user does not need to enter the parameters again
-		}
-	}
-	//if there is no other card 11, the user needs to enter the parameters for the first time 
-	Input* pIn = pGrid->GetInput();
-	Output* pOut = pGrid->GetOutput();
-
-	pOut->PrintMessage("Enter Card 11 price:");//asking the user to enter the price of the card
-	price = pIn->GetInteger(pOut);
-	while (price <= 0)//if the user enters a negative price, he will be asked to enter a positive price
-	{
-		pOut->PrintMessage("Enter a positive price:");
-		price = pIn->GetInteger(pOut);
-	}
-	pOut->PrintMessage("Enter Card 11 fees:");//asking the user to enter the fees of the card
-	fees = pIn->GetInteger(pOut);
-
-	while (fees <= 0)//if the user enters a negative fees, he will be asked to enter a positive fees
-	{
-		pOut->PrintMessage("Enter positive fees:");
-		fees = pIn->GetInteger(pOut);
-	}
-	pOut->ClearStatusBar();//clearing the status bar after the user enters the parameters
-
-	
-}
-
-void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
-{
-	if (owner == nullptr) {
-		Input* pIn = pGrid->GetInput();
-		Output* pOut = pGrid->GetOutput();
-
-		pOut->PrintMessage("Buy Card 11? Yes=1, No=0");
-		int choice = pIn->GetInteger(pOut);
-		pOut->ClearStatusBar();
-
-		if (choice == 1) {
-			if (pPlayer->GetWallet() < price)
-			{
-				pGrid->PrintErrorMessage("Not enough coins.");
-				return;
-			}
-
-			for (int i = 2; i < NumVerticalCells * NumHorizontalCells; ++i)
-			{
-				CellPosition pos(i);
-
-				CardEleven* card = dynamic_cast<CardEleven*>(pGrid->HasCard(pos));
-
-				if (card)
-				{
-					card->owner = pPlayer;
-					///في مشكله هنا انها هترسم دايره اللاعب مش هتلون الخليه كلها
-					pOut->DrawPlayer(pos, pPlayer->GetPlayerNumber(), UI.PlayerColors[pPlayer->GetPlayerNumber()]);
-				}
-			}
-			pPlayer->SetWallet(pPlayer->GetWallet() - price);
-			pGrid->PrintErrorMessage("Card 11 purchased.");
-		}
-		return;
-	}
-	if (owner == pPlayer)
-	{
-		pGrid->PrintErrorMessage("You are the owner of this card.");
-		return;
-	}
-	//another player landed on the card
-	int paidfees = pPlayer->GetWallet() - fees;
-	if (paidfees < 0) {
-
-		owner->SetWallet(owner->GetWallet() + pPlayer->GetWallet());
-		pPlayer->SetWallet(0);
-	}
-
-	else {
-		owner->SetWallet(owner->GetWallet() + fees);
-		pPlayer->SetWallet(pPlayer->GetWallet() - fees);
-		pGrid->PrintErrorMessage("Card 11: Fee paid to owner.");
-	}
-}
-
-void CardEleven::Save(ofstream& OutFile)
-{
-	////////
-	OutFile << 11 << " " << position.GetCellNum() << " " << price << " " << fees << endl;
-}
-
-void CardEleven::Load(ifstream& InFile)
-{
-	/////////////
-	InFile >> price >> fees;
-
+    cardNumber = 11;
 }
 
 CardEleven::~CardEleven()
 {
+}
+
+void CardEleven::Draw(Output* pOut) const
+{
+ 
+        if (owner == nullptr)
+            pOut->DrawCell(position, cardNumber);
+        else
+            pOut->DrawCell(position, cardNumber, UI.PlayerColors[owner->GetPlayerNumber()]);
+    
+}
+
+
+void CardEleven::ReadCardParameters(Grid* pGrid)
+{
+    if (priceEntered)  // price and fees were entered before
+        return;
+
+    Input* pIn = pGrid->GetInput();
+    Output* pOut = pGrid->GetOutput();
+
+    pOut->PrintMessage("New CardEleven: Enter the price of the card...");
+    price = pIn->GetInteger(pOut);
+    while (price <= 0)
+    {
+        pOut->PrintMessage("Invalid price! Enter a positive integer value...");
+        price = pIn->GetInteger(pOut);
+    }
+
+    pOut->PrintMessage("Enter the fees paid by a player landing on a bought card...");
+    fees = pIn->GetInteger(pOut);
+    while (fees <= 0)
+    {
+        pOut->PrintMessage("Invalid fees! Enter a positive integer value...");
+        fees = pIn->GetInteger(pOut);
+    }
+
+    priceEntered = true;
+    pOut->ClearStatusBar();
+}
+
+void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
+{
+    Output* pOut = pGrid->GetOutput();
+    Input* pIn = pGrid->GetInput();
+
+    if (owner == nullptr)                                   // nobody bought it yet
+    {
+        if (pPlayer->GetWallet() < price)
+        {
+            pGrid->PrintErrorMessage("You have reached a card but you don't have enough coins to buy it. Click to continue ...");
+            return;
+        }
+
+        pOut->PrintMessage("You have reached a card. Do you want to buy it? y/n");
+        string answer = pIn->GetSrting(pOut);
+       
+
+        if (answer == "y" || answer == "Y")
+        {
+            pPlayer->SetWallet(pPlayer->GetWallet() - price);
+            owner = pPlayer;             // the whole group is his now as he is a static member
+            pGrid->RedrawAll();
+           }
+    }
+    else if (owner != pPlayer)  // bought by another player
+    {
+        int payment = fees;
+        if (pPlayer->GetWallet() < payment)     // he pays only what he has
+            payment = pPlayer->GetWallet();
+
+        pPlayer->SetWallet(pPlayer->GetWallet() - payment);
+        owner->SetWallet(owner->GetWallet() + payment);
+        pGrid->PrintErrorMessage("You have reached a bought card. You paid " + to_string(payment) + " coins to the owner. Click any key to continue ...");
+    }
+    // if the owner lands on his own card nothing happens
+}
+
+void CardEleven::Save(ofstream& OutFile)
+{
+    OutFile << cardNumber << " " << position.GetCellNum() << " " << price << " " << fees << endl;
+}
+
+void CardEleven::Load(ifstream& InFile)
+{
+    InFile >> price >> fees;
+	priceEntered = true;// price and fees were entered before
+}
+
+void CardEleven::ResetOwnership()
+{
+    owner = nullptr;
 }

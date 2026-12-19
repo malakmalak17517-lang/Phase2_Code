@@ -75,6 +75,47 @@ Card* Grid::GetClipboard() const { return Clipboard; }
 void Grid::SetEndGame(bool endGame) { this->endGame = endGame; }
 bool Grid::GetEndGame() const { return endGame; }
 
+Card* Grid::GetFirstCardWithNumber(int cardNum) const
+{
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            Card* pCard = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
+            if (pCard && (pCard->getcardNumber() == cardNum))
+                return pCard;
+        }
+    }
+    return nullptr;
+}
+
+void Grid::RedrawAll() const
+{
+    // 1- draw all cells 
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            CellList[i][j]->DrawCellOrCard(pOut);
+        }
+    }
+
+    // 2- draw all elevators after the cells, so they appear on top
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            CellList[i][j]->DrawElevator(pOut);
+        }
+    }
+
+    // 3- draw the players last, so they appear on top of everything
+    for (int i = 0; i < MaxPlayerCount; i++)
+    {
+        PlayerList[i]->Draw(pOut);
+    }
+}
+
 void Grid::AdvanceCurrentPlayer()
 {
     currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;

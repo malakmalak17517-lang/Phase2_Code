@@ -1,19 +1,22 @@
 #pragma once
-
 #include "Card.h"
-/*Allows ownership purchase, When a GridRunner  lands on a cell owned by another GridRunner  he must pay fees to the
-cell's owner.  */
 
+// CardEleven: the first player landing on it can buy the whole group
+// Any other player landing on a bought card 11 pays fees to the owner
 class CardEleven : public Card
 {
-	int price; // Amount of coins to buy the cell
-	int fees; // Amount of coins to pay to the owner of the cell
-	Player* owner; // Pointer to the owner of the cell
+    static Player* owner;        // owner of all card 11
+    static int price;          // price of the card
+    static int fees;    // fees paid to the owner 
+    static bool priceEntered;    // were price and fees entered before?
+
 public:
-	CardEleven(const CellPosition& pos); // A Constructor takes card position
-	virtual void ReadCardParameters(Grid* pGrid); // Reads the parameters of CardEleven which are: price and fees
-	virtual void Apply(Grid* pGrid, Player* pPlayer); // Applies the effect of CardEleven on the passed Player
-	virtual void Save(ofstream& OutFile); // Saves the GameObject parameters to the file
-	virtual void Load(ifstream& InFile); // Loads the GameObject parameters from the file
-	~CardEleven(); // A Destructor
+    CardEleven(const CellPosition& pos);
+    virtual ~CardEleven();
+    virtual void Draw(Output* pOut) const override;
+    virtual void ReadCardParameters(Grid* pGrid) override;
+    virtual void Apply(Grid* pGrid, Player* pPlayer) override;
+    virtual void Save(ofstream& OutFile) override;
+    virtual void Load(ifstream& InFile) override;
+    void ResetOwnership();   
 };
