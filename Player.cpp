@@ -8,6 +8,7 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 	this->turnCount = 0;
 	skipTurns = 0;
 	totalCancelledTurns = 0;
+	ExtraTurnImmediate = false;
 	// Make all the needed initialization or validations
 	
 	//Done Malak 
@@ -30,7 +31,6 @@ void Player::SetWallet(int wallet)
 {
 	if (wallet < 0) {
 		wallet = 0;
-
 	}
 	
 	this->wallet = wallet;
@@ -48,6 +48,16 @@ int Player::GetTurnCount() const
 	return turnCount;
 }
 
+int Player::GetStepCount() const
+{
+	return stepCount;
+}
+
+void Player::SetStepCount(int n)
+{
+	stepCount = n;
+}
+
 int Player::GetSkipTurns() const
 {
 	return skipTurns;
@@ -62,12 +72,14 @@ void Player::IncreamentSkipTurns()
 {
 	skipTurns++;
 }
-
 void Player::DecreamentSkipTurns()
 {
-	if (skipTurns > 0) skipTurns--;
+	if (skipTurns > 0)
+	{
+		skipTurns--;
+		turnCount++;
+	}
 }
-
 bool Player::GetExtraTurnImmediate() const
 {
 	return ExtraTurnImmediate;
@@ -87,6 +99,12 @@ void Player::SetTotalCancelledTurns(int val)
 {
 	totalCancelledTurns = val;
 }
+
+int Player::GetPlayerNum() const
+{
+	return playerNum;
+}
+
 
 // ====== Drawing Functions ======
 
@@ -117,7 +135,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 {
 	//almost done, just need to add the apply function number 6 (malak)
 
-
+	
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 
 
@@ -138,7 +156,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 
 	// 3- Set the justRolledDiceNum with the passed diceNumber
 	justRolledDiceNum = diceNumber;
-
+	stepCount += diceNumber;
 	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
 	//    Using the appropriate function of CellPosition class to update "pos"
 	CellPosition pos = pCell->GetCellPosition();
@@ -146,14 +164,19 @@ void Player::Move(Grid* pGrid, int diceNumber)
 
 	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
+	
+	if (pos.GetCellNum() > 99)
+	{
+		pos = CellPosition::GetCellPositionFromNum(99);
+	}
 	pGrid->UpdatePlayerCell(this, pos);
-
-
 	// 6- Apply() the game object of the reached cell (if any)
-
+	if (pCell->GetGameObject() != NULL) {
+		pCell->GetGameObject()->Apply(pGrid , this);
+	}
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
 	CellPosition endPos = pCell->GetCellPosition();
-	if (endPos.GetCellNum() == NumHorizontalCells * NumVerticalCells) {
+	if (endPos.GetCellNum() ==99) {
 		pGrid->SetEndGame(true);
 	}
 }
