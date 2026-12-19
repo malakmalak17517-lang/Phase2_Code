@@ -138,8 +138,26 @@ void Elevator::Save(ofstream& OutFile)
 }
 void Elevator::Load(ifstream& InFile)
 {
-    
+	int mycellnum;
+	InFile >> mycellnum >> numConnected;
+    // Initialize the elevator with the loaded data
+	position = CellPosition::GetCellPositionFromNum(mycellnum);
+	for (int i = 0; i < numConnected; i++)
+	{
+		InFile >> targetCellNum[i];
+		
+	}
 }
+
+void Elevator::LinkTarget(Grid* pGrid)
+{
+	for (int i = 0; i < numConnected; i++)
+	{
+		CellPosition targetPos = CellPosition::GetCellPositionFromNum(targetCellNum[i]);
+		AddTargetElevatorCell(pGrid->GetCell(targetPos));
+	}
+}
+
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;

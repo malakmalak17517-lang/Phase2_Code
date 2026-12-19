@@ -28,19 +28,19 @@ class Grid
     bool endGame;
 
 public:
-    Grid(Input * pIn, Output * pOut);
+    Grid(Input* pIn, Output* pOut);
     ~Grid();
 
     // Adding/Removing GameObjects
-    Cell* AddObjectToCell(GameObject * pNewObject);
-    void RemoveObjectFromCell(const CellPosition & pos);
-    void UpdatePlayerCell(Player * player, const CellPosition & newPosition);
+    Cell* AddObjectToCell(GameObject* pNewObject);
+    void RemoveObjectFromCell(const CellPosition& pos);
+    void UpdatePlayerCell(Player* player, const CellPosition& newPosition);
 
     // Setters & Getters
     Input* GetInput() const;
     Output* GetOutput() const;
 
-    void SetClipboard(Card * card);
+    void SetClipboard(Card* card);
     Card* GetClipboard() const;
 
     void SetEndGame(bool endGame);
@@ -49,6 +49,7 @@ public:
     ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
 
     Card* GetFirstCardWithNumber(int cardNum) const;
+	Cell* GetCell(const CellPosition& pos) const;
     void RedrawAll() const;   // Redraws all cells, cards, elevators, players
 
 

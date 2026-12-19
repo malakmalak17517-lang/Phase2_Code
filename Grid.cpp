@@ -89,6 +89,11 @@ Card* Grid::GetFirstCardWithNumber(int cardNum) const
     return nullptr;
 }
 
+Cell* Grid::GetCell(const CellPosition& pos) const
+{
+    return CellList[pos.VCell()][pos.HCell()];
+}
+
 void Grid::RedrawAll() const
 {
     // 1- draw all cells 
