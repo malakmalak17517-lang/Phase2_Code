@@ -9,8 +9,8 @@ Output::Output()
 	UI.ToolBarHeight = 55;
 	UI.MenuItemWidth = 55;
 
-	UI.width = 1210; 
-	UI.height = 610; 
+	UI.width = 1045;
+	UI.height = 610;
 	UI.wx = 20;
 	UI.wy = 20;
 
@@ -55,7 +55,7 @@ Output::Output()
 
 window* Output::CreateWind(int w, int h, int x, int y) const
 { 
-	return new window(w, h, x, y);
+	return new window(w+16, h+38, x, y);
 }
 
 Input* Output::CreateInput() const
@@ -170,11 +170,15 @@ void Output::PrintMessage(string msg) const
 //Done //6 //M.M
 void Output::PrintPlayersInfo(string info)
 {
+	// clear old info area before drawing the new string
+	pWind->SetPen(UI.ToolBarColor, 1);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->DrawRectangle(UI.width / 2, 0, UI.width, UI.ToolBarHeight - 1);
+
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
 	pWind->DrawString((UI.width / 2 + 10), 0 + 15, info);
 }
-
 
 //void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 //{

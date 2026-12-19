@@ -15,13 +15,17 @@ void CardTen::ReadCardParameters(Grid* pGrid)
 
 void CardTen::Apply(Grid* pGrid, Player* pPlayer)
 {
+	if (pGrid == nullptr || pPlayer == nullptr)
+		return;
+
 	pGrid->PrintErrorMessage("You have reached Card 10! Click to continue...");
 	int recentPlayerNum = pPlayer->GetPlayerNum();
 	int sum = 0, ave = 0;
 	for (int i = 0; i < 4; i++) {
-		if (recentPlayerNum != pGrid->GetPlayerUsingNum(i + 1)->GetPlayerNum())
+		Player* other = pGrid->GetPlayerUsingNum(i + 1);
+		if (other != nullptr && recentPlayerNum != other->GetPlayerNum())
 		{
-			sum += pGrid->GetPlayerUsingNum(i + 1)->GetWallet();
+			sum += other->GetWallet();
 		}
 	}
 	ave = sum / 3;
@@ -30,18 +34,20 @@ void CardTen::Apply(Grid* pGrid, Player* pPlayer)
 		pPlayer->SetWallet(ave);
 		ave = temp;
 		for (int i = 0; i < 4; i++) {
-			if (recentPlayerNum != pGrid->GetPlayerUsingNum(i + 1)->GetPlayerNum())
+			Player* other = pGrid->GetPlayerUsingNum(i + 1);
+			if (other != nullptr && recentPlayerNum != other->GetPlayerNum())
 			{
-				pGrid->GetPlayerUsingNum(i + 1)->SetWallet(ave);
+				other->SetWallet(ave);
 			}
 		}
 		pGrid->PrintErrorMessage("Card 10 executed: Your wallet now has " + to_string(pPlayer->GetWallet()) + " coins, and the other players' wallets have " + to_string(ave));
 	}
 	else {
 		for (int i = 0; i < 4; i++) {
-			if (recentPlayerNum != pGrid->GetPlayerUsingNum(i + 1)->GetPlayerNum())
+			Player* other = pGrid->GetPlayerUsingNum(i + 1);
+			if (other != nullptr && recentPlayerNum != other->GetPlayerNum())
 			{
-				pGrid->GetPlayerUsingNum(i + 1)->SetWallet(ave);
+				other->SetWallet(ave);
 			}
 		}
 		pGrid->PrintErrorMessage("Card 10 executed: Your wallet isn't changed, and the other players' wallets have " + to_string(ave));

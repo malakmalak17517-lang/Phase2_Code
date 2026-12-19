@@ -19,14 +19,11 @@ CardEleven::~CardEleven()
 
 void CardEleven::Draw(Output* pOut) const
 {
- 
-        if (owner == nullptr)
-            pOut->DrawCell(position, cardNumber);
-        else
-            pOut->DrawCell(position, cardNumber, UI.PlayerColors[owner->GetPlayerNumber()]);
-    
+    if (owner == nullptr)
+        pOut->DrawCell(position, cardNumber);
+    else
+        pOut->DrawCell(position, cardNumber, UI.PlayerColors[owner->GetPlayerNumber()]);
 }
-
 
 void CardEleven::ReadCardParameters(Grid* pGrid)
 {
@@ -71,14 +68,14 @@ void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
 
         pOut->PrintMessage("You have reached a card. Do you want to buy it? y/n");
         string answer = pIn->GetString(pOut);
-       
 
-        if (answer == "y" || answer == "Y")
+        if (!answer.empty() && (answer[0] == 'y' || answer[0] == 'Y')) // check first char in case of extra spaces
         {
             pPlayer->SetWallet(pPlayer->GetWallet() - price);
             owner = pPlayer;             // the whole group is his now as he is a static member
             pGrid->RedrawAll();
-           }
+        }
+        pOut->ClearStatusBar();
     }
     else if (owner != pPlayer)  // bought by another player
     {
@@ -101,10 +98,15 @@ void CardEleven::Save(ofstream& OutFile)
 void CardEleven::Load(ifstream& InFile)
 {
     InFile >> price >> fees;
-	priceEntered = true;// price and fees were entered before
+    priceEntered = true; // price and fees were entered before
 }
 
 void CardEleven::ResetOwnership()
 {
     owner = nullptr;
+}
+
+void CardEleven::ResetPriceEntered()
+{
+    priceEntered = false; // allow editing price and fees again
 }

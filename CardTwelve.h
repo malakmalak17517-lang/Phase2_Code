@@ -8,10 +8,11 @@ class CardTwelve : public Card
     static Player* owner;   // owner of all card 12
     static int price;     // price of the group 
     static bool priceEntered;    // was the price entered before?
-
+    
 public:
     CardTwelve(const CellPosition& pos);
     ~CardTwelve();
+    static void ResetPriceEntered();
     virtual void Draw(Output* pOut) const override;
     virtual void ReadCardParameters(Grid* pGrid) override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;

@@ -15,8 +15,14 @@ void CardEight::ReadCardParameters(Grid* pGrid)
 
 void CardEight::Apply(Grid* pGrid, Player* pPlayer)
 {
+	if (pGrid == nullptr || pPlayer == nullptr)
+		return;
+
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
+
+	if (pOut == nullptr || pIn == nullptr)
+		return;
 
 	pOut->PrintMessage("You have reached Card 8. Enter no. of another Player to be frozen (1 to 4 except you)...");
 	int num = pIn->GetInteger(pOut);
@@ -32,6 +38,9 @@ void CardEight::Apply(Grid* pGrid, Player* pPlayer)
 	}
 
 	Player* other = pGrid->GetPlayerUsingNum(num);
+	if (other == nullptr)
+		return;
+
 	other->SetSkipTurns(other->GetSkipTurns() + 2);
 
 	pOut->ClearStatusBar();

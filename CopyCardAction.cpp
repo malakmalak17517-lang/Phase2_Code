@@ -17,7 +17,7 @@ void CopyCardAction::ReadActionParameters()
 	Input* pIn = pGrid->GetInput();
 
 	pOut->PrintMessage("Click on the source cell");
-	cardPosition = pIn->GetCellClicked(); 
+	cardPosition = pIn->GetCellClicked();
 	pOut->ClearStatusBar();
 }
 
@@ -26,11 +26,19 @@ void CopyCardAction::Execute()
 	Grid* pGrid = pManager->GetGrid();
 	ReadActionParameters();
 
-	// Check if there is a card at the clicked position
+	// 1. Validate that the clicked cell is inside the grid
+	if (!cardPosition.IsValidCell())
+	{
+		pGrid->GetOutput()->PrintMessage("Error: Invalid cell! Operation cancelled.");
+		return;
+	}
+
+	// 2. Check if there is a card at the clicked position
 	Card* pCard = pGrid->HasCard(cardPosition);
 	if (pCard)
 	{
 		pGrid->SetClipboard(pCard);
+		pGrid->GetOutput()->PrintMessage("Card copied to clipboard.");
 	}
 	else
 	{

@@ -1,8 +1,8 @@
 #include "CardFive.h"
 
-CardFive::CardFive(const CellPosition& pos) :Card(pos) , steps(0)
+CardFive::CardFive(const CellPosition& pos) :Card(pos), steps(0)
 {
-	cardNumber = 5;
+    cardNumber = 5;
 }
 
 CardFive::~CardFive()
@@ -11,8 +11,14 @@ CardFive::~CardFive()
 
 void CardFive::ReadCardParameters(Grid* pGrid)
 {
+    if (pGrid == nullptr)
+        return;
+
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
+
+    if (pIn == nullptr || pOut == nullptr)
+        return;
 
     pOut->PrintMessage("New CardFive: Enter no. of steps to move Forward...");
     steps = pIn->GetInteger(pOut);
@@ -27,6 +33,9 @@ void CardFive::ReadCardParameters(Grid* pGrid)
 
 void CardFive::Apply(Grid* pGrid, Player* pPlayer)
 {
+    if (pGrid == nullptr || pPlayer == nullptr || pPlayer->GetCell() == nullptr)
+        return;
+
     pGrid->PrintErrorMessage("You have reached Card 5. Click to continue ...");
     CellPosition newPos = pPlayer->GetCell()->GetCellPosition();
     newPos.AddCellNum(steps);
@@ -37,7 +46,7 @@ void CardFive::Apply(Grid* pGrid, Player* pPlayer)
     pPlayer->SetStepCount(pPlayer->GetStepCount() + steps);
     pGrid->PrintErrorMessage("Card 5 executed: moved " + to_string(steps) + " steps forward...");
     // case (elevator)
-    if (pPlayer->GetCell()->GetGameObject() != NULL)
+    if (pPlayer->GetCell() != nullptr && pPlayer->GetCell()->GetGameObject() != NULL)
     {
         pPlayer->GetCell()->GetGameObject()->Apply(pGrid, pPlayer);
     }

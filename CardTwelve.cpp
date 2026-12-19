@@ -41,6 +41,10 @@ void CardTwelve::ReadCardParameters(Grid* pGrid) {
 	pOut->ClearStatusBar();
 
 }
+void CardTwelve::ResetPriceEntered()
+{
+	priceEntered = false;
+}
 
 void CardTwelve::Apply(Grid* pGrid, Player* pPlayer) {
 

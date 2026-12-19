@@ -15,11 +15,16 @@ void CardNine::ReadCardParameters(Grid* pGrid)
 
 void CardNine::Apply(Grid* pGrid, Player* pPlayer)
 {
+	if (pGrid == nullptr || pPlayer == nullptr)
+		return;
+
 	pGrid->PrintErrorMessage("You have reached Card 9. Click to continue...");
 	int sum = 0;
 	for (int i = 0; i < 4; i++) {
 		if (pPlayer->GetPlayerNum() != i) {
 			Player* other = pGrid->GetPlayerUsingNum(i + 1);
+			if (other == nullptr)
+				continue;
 			int stolen = 0.1 * other->GetWallet();
 			other->SetWallet(other->GetWallet() - stolen);
 			sum += stolen;

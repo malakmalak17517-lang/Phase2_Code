@@ -60,12 +60,21 @@ void InputDiceAction::Execute()
 	//check if the player has enough coins to pay
 	if (pPlayer->GetWallet() < cost)
 	{
-		pGrid->PrintErrorMessage("You don't have enough coins to pay for the dice roll. Click to continue...");
-		
-		// Generate a new random dice number for the player
+		pGrid->PrintErrorMessage("You do not have enough coins to perform the action. Click to continue...");
+
+		// Execute a normal Roll Dice action automatically
 		srand((int)time(NULL));
 		diceNumber = 1 + rand() % 6;
-		
+		pOut->PrintMessage("Executing normal Roll Dice instead: you rolled " + to_string(diceNumber));
+
+		pPlayer->Move(pGrid, diceNumber);
+
+		if (pPlayer->GetExtraTurnImmediate())
+			pPlayer->SetExtraTurnImmediate(false);
+		else
+			pGrid->AdvanceCurrentPlayer();
+
+		return;
 	}
 	else {
 		// Deduct the cost from the player's wallet

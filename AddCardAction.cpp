@@ -41,38 +41,38 @@ void AddCardAction::getValidCell(CellPosition& pos)
 			CancelAction();
 			return;
 		}
-		if(y < UI.ToolBarHeight || y >= UI.height - UI.StatusBarHeight || x < 0 || x >= UI.width)
+		if (y < UI.ToolBarHeight || y >= UI.height - UI.StatusBarHeight || x < 0 || x >= UI.width)
 		{
-			pGrid->PrintErrorMessage("Error: Invalid Cell Position! Click on another cell or Cancel the Action...");
+			pOut->PrintMessage("Error: Invalid Cell Position! Click on another cell or Cancel...");
 			continue;
 		}
 		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
 		int h = (x / UI.CellWidth);
-		CellPosition p(v , h);
+		CellPosition p(v, h);
 		pos = p;
 
 		if (!pos.IsValidCell()) {
-			pGrid->PrintErrorMessage("Error: Invalid Cell Position! Click on another cell or Cancel the Action...");
+			pOut->PrintMessage("Error: Invalid Cell Position! Click on another cell or Cancel...");
 			continue;
 		}
 		if (pos.GetCellNum() == 1)
 		{
-			pGrid->PrintErrorMessage("Error : You cannot add a Card in starting Cell #1! Try Again");
+			pOut->PrintMessage("Error: Cannot add a Card in starting Cell #1! Click another cell...");
 			continue;
 		}
 		else if (pos.GetCellNum() == 99) {
-			pGrid->PrintErrorMessage("Error : You cannot add a Card in ending Cell #99! Try Again");
+			pOut->PrintMessage("Error: Cannot add a Card in ending Cell #99! Click another cell...");
 			continue;
 		}
 		else if (pGrid->HasElevator(pos) != NULL) {
-			pGrid->PrintErrorMessage("Error : You cannot add a Card in the cell that contains an Elevator! Try Again");
+			pOut->PrintMessage("Error: Cell contains an Elevator! Click another cell...");
 			continue;
 		}
 		else if (pGrid->HasCard(pos) != NULL) {
-			pGrid->PrintErrorMessage("Error : You cannot add a Card in the cell that contains a card! Try Again");
+			pOut->PrintMessage("Error: Cell contains a card! Click another cell...");
 			continue;
 		}
-			valid = true;
+		valid = true;
 	}
 
 
@@ -162,7 +162,7 @@ void AddCardAction::Execute()
 		pCard = new CardEleven(cardPosition);
 		break;
 	case 12:
-		//pCard = new CardTwelve(cardPosition);
+		pCard = new CardTwelve(cardPosition);
 		break;
 	}
 

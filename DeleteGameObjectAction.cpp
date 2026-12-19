@@ -25,6 +25,11 @@ void DeleteGameObjectAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
 	ReadActionParameters();
+	if (!objectPosition.IsValidCell())
+	{
+		pGrid->GetOutput()->PrintMessage("Error: Invalid cell! Operation cancelled.");
+		return;
+	}
 	// Check if there is a game object at the clicked position
 	Card* pCard = pGrid->HasCard(objectPosition);
 	Elevator* pElevator = pGrid->HasElevator(objectPosition);

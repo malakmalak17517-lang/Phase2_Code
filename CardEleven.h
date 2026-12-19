@@ -13,6 +13,7 @@ class CardEleven : public Card
 public:
     CardEleven(const CellPosition& pos);
     virtual ~CardEleven();
+    static void ResetPriceEntered();
     virtual void Draw(Output* pOut) const override;
     virtual void ReadCardParameters(Grid* pGrid) override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;

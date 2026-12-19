@@ -15,6 +15,9 @@ void CardFour::ReadCardParameters(Grid* pGrid)
 
 void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 {
+	if (pGrid == nullptr || pPlayer == nullptr)
+		return;
+
 	pGrid->PrintErrorMessage("You have reached Card 4.You will take an immediate additional execution turn!");
 	pPlayer->SetExtraTurnImmediate(true);
 }

@@ -1,16 +1,22 @@
 #include "CardTwo.h"
 
-CardTwo::CardTwo(const CellPosition& pos) : Card(pos) , walletAmount(0)
+CardTwo::CardTwo(const CellPosition& pos) : Card(pos), walletAmount(0)
 {
-	cardNumber = 2;
+    cardNumber = 2;
 }
 CardTwo::~CardTwo() {
 
 }
 void CardTwo::ReadCardParameters(Grid* pGrid)
 {
+    if (pGrid == nullptr)
+        return;
+
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
+
+    if (pIn == nullptr || pOut == nullptr)
+        return;
 
     pOut->PrintMessage("New CardTwo: Enter amount of coins to be added to landing player wallet...");
     walletAmount = pIn->GetInteger(pOut);
@@ -25,6 +31,9 @@ void CardTwo::ReadCardParameters(Grid* pGrid)
 
 void CardTwo::Apply(Grid* pGrid, Player* pPlayer)
 {
+    if (pGrid == nullptr || pPlayer == nullptr)
+        return;
+
     pGrid->PrintErrorMessage("You have reached Card 2. Click to continue ...");
     int currentWallet = pPlayer->GetWallet();
     pPlayer->SetWallet(currentWallet + walletAmount);

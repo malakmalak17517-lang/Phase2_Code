@@ -26,9 +26,8 @@ void SaveGridAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
 	ReadActionParameters();
-	auto status = ios::in | ios::out | ios::trunc;
-	// Open the file for writing
-	ofstream outFile(filename.c_str(), status);
+	// Open the file for writing (creates it if it doesn't exist)
+	ofstream outFile(filename.c_str(), ios::out | ios::trunc);
 	if (outFile.fail())
 	{
 		pGrid->GetOutput()->PrintMessage("Error: Unable to open file for writing.");
