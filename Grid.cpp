@@ -229,6 +229,14 @@ void Grid::PrintErrorMessage(string msg)
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
 }
+void Grid::ResetGame()
+{
+    for (int i = 0; i < MaxPlayerCount; i++)
+        PlayerList[i]->Reset(CellList[NumVerticalCells - 1][0]);//reset each player with function i added in player class
+	//starting with the first player
+    currPlayerNumber = 0;
+	endGame = false;//reset the end game flag
+}
 // hossam new(added) 
 Elevator* Grid::HasElevator(const CellPosition& pos) const
 {

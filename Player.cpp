@@ -201,3 +201,11 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(wallet) + ", ";
 	playersInfo += to_string(turnCount) + ")";
 }
+void Player::Reset(Cell* startCell)
+{
+	pCell = startCell;
+	stepCount = 0;
+	wallet = 100;
+	justRolledDiceNum = 0;
+	turnCount = 0;
+}
