@@ -13,5 +13,6 @@ public:
     virtual ~Card();
     virtual void Draw(Output* pOut) const override; 
     virtual void ReadCardParameters(Grid * pGrid);
+    virtual int getcardNumber() const;
 
 };

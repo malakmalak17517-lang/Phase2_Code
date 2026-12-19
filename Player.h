@@ -6,7 +6,6 @@
 class Player
 {
 	Cell * pCell;		   // pointer to the current Cell of the player
-
 	const int playerNum;   // the player number (from 0 to MaxPlayerCount-1)
 	                       // player number does NOT change after construction (const.)
 	int totalCancelledTurns; // cancelled turns
@@ -33,6 +32,11 @@ public:
 	int GetTurnCount() const;		// A getter for the turnCount
 
 	///TODO: You can add setters and getters for data members here (if needed)
+	//Malak : added a getter
+	int GetPlayerNumber() const;
+	
+	int GetStepCount()const;
+	void SetStepCount(int n);
 	int GetSkipTurns() const;
 	void SetSkipTurns(int turns);
 	void IncreamentSkipTurns();
@@ -41,6 +45,7 @@ public:
 	void SetExtraTurnImmediate(bool ex);
 	int GetTotalCancelledTurns() const;
 	void SetTotalCancelledTurns(int val);
+	int GetPlayerNum()const;
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOut) const;			// Draws the Player's Circle on its current cell

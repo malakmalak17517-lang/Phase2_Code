@@ -5,7 +5,7 @@
 
 #include <time.h> // used to in srand to generate random numbers with different seed
 
-RollDiceAction::RollDiceAction(ApplicationManager *pApp) : Action(pApp)
+RollDiceAction::RollDiceAction(ApplicationManager* pApp) : Action(pApp)
 {
 }
 
@@ -37,24 +37,28 @@ void RollDiceAction::Execute()
 		pPlayer->DecreamentSkipTurns();
 		pPlayer->SetTotalCancelledTurns(pPlayer->GetTotalCancelledTurns() + 1);
 		if (pPlayer->GetTotalCancelledTurns() >= 4 && pPlayer->GetTotalCancelledTurns() % 4 == 0) {
-			pPlayer->SetWallet(pPlayer->GetWallet()+30)
+			pPlayer->SetWallet(pPlayer->GetWallet() + 30);
 		}
 		pGrid->AdvanceCurrentPlayer();
 		return;
 	}
-	// -- If not ended, do the following --:
 
 	// 2- Generate a random number from 1 to 6 --> This step is done for you
 	srand((int)time(NULL)); // time is for different seed each run
 	int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
 
-	
-
 	// 4- Move the currentPlayer using function Move of class player
-
+	pPlayer->Move(pGrid, diceNumber);
 	// 5- Advance the current player number of pGrid======
-
-
+	if (pPlayer->GetExtraTurnImmediate()) // card 4 == true 
+	{
+		pPlayer->SetExtraTurnImmediate(false);
+	}
+	else
+	{
+		pGrid->AdvanceCurrentPlayer();
+	}
+	return;
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 }

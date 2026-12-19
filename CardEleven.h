@@ -1,1 +1,22 @@
 #pragma once
+#include "Card.h"
+
+// CardEleven: the first player landing on it can buy the whole group
+// Any other player landing on a bought card 11 pays fees to the owner
+class CardEleven : public Card
+{
+    static Player* owner;        // owner of all card 11
+    static int price;          // price of the card
+    static int fees;    // fees paid to the owner 
+    static bool priceEntered;    // were price and fees entered before?
+
+public:
+    CardEleven(const CellPosition& pos);
+    virtual ~CardEleven();
+    virtual void Draw(Output* pOut) const override;
+    virtual void ReadCardParameters(Grid* pGrid) override;
+    virtual void Apply(Grid* pGrid, Player* pPlayer) override;
+    virtual void Save(ofstream& OutFile) override;
+    virtual void Load(ifstream& InFile) override;
+    void ResetOwnership();   
+};

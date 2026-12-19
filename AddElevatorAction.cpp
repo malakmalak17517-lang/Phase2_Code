@@ -43,7 +43,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
             continue;
         }
         int v = (y - UI.ToolBarHeight) / UI.CellHeight;
-        int h = x / UI.CellWidth
+        int h = x / UI.CellWidth; 
         CellPosition p(v, h);
         pos = p;
     
