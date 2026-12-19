@@ -34,7 +34,8 @@ public:
 	///TODO: You can add setters and getters for data members here (if needed)
 	//Malak : added a getter
 	int GetPlayerNumber() const;
-	
+	//addes a rest function 
+	void Reset(Cell* startCell);   // Brings the player back to his initial state
 	int GetStepCount()const;
 	void SetStepCount(int n);
 	int GetSkipTurns() const;

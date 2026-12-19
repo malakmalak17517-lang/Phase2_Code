@@ -18,5 +18,5 @@ public:
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
-    void ResetOwnership();   
+   static void ResetOwnership();//it is static as we need to use it without creating an object of the class
 };
