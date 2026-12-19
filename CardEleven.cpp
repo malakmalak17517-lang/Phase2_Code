@@ -88,7 +88,7 @@ void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
 
         pPlayer->SetWallet(pPlayer->GetWallet() - payment);
         owner->SetWallet(owner->GetWallet() + payment);
-        pGrid->PrintErrorMessage("You have reached a bought card. You paid " + to_string(payment) + " coins to the owner. Click any key to continue ...");
+        pGrid->PrintErrorMessage("you have reached a bought station.Click any key to continue....");
     }
     // if the owner lands on his own card nothing happens
 }
