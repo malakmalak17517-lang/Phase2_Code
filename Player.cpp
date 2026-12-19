@@ -76,14 +76,20 @@ void Player::IncreamentSkipTurns()
 {
 	skipTurns++;
 }
+
 void Player::DecreamentSkipTurns()
 {
 	if (skipTurns > 0)
 	{
 		skipTurns--;
 		turnCount++;
+		if (turnCount == 4)
+		{
+			turnCount = 0;
+		}
 	}
 }
+
 bool Player::GetExtraTurnImmediate() const
 {
 	return ExtraTurnImmediate;
@@ -157,7 +163,11 @@ void Player::Move(Grid* pGrid, int diceNumber)
 		turnCount = 0;
 		return;
 	}
-
+	if (wallet == 0)
+	{
+		pGrid->PrintErrorMessage("You have 0 coins! You cannot move until wallet recharge turn. Click to continue...");
+		return;
+	}
 	// 3- Set the justRolledDiceNum with the passed diceNumber
 	justRolledDiceNum = diceNumber;
 	stepCount += diceNumber;

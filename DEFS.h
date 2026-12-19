@@ -11,8 +11,8 @@ enum ActionType // Supported user actions
 	ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder) // done
 	ADD_CARD,		// Add Program Card Action (Cards 1 - 13) // added
 	COPY_CARD,		// Copy Program Card Action // done
-	CUT_CARD,		// Cut Program Card Action // done
-	PASTE_CARD,		// Paste Program Card Action //Done
+	//CUT_CARD,		// Cut Program Card Action // done
+	//PASTE_CARD,		// Paste Program Card Action //Done
 	EDIT_CARD,		// Edit Program Card Action // done
 	DELETE_GAME_OBJECT,	// Delete Game Object Action // done
 	SAVE_GRID,		// Save Grid Action // done

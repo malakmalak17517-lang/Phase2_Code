@@ -214,9 +214,6 @@
     <ClCompile Include="CardTen.cpp">
       <Filter>Cards</Filter>
     </ClCompile>
-    <ClCompile Include="CardThirteen.cpp">
-      <Filter>Cards</Filter>
-    </ClCompile>
     <ClCompile Include="CardTwelve.cpp">
       <Filter>Cards</Filter>
     </ClCompile>
@@ -361,9 +358,6 @@
       <Filter>Cards</Filter>
     </ClInclude>
     <ClInclude Include="CardTen.h">
-      <Filter>Cards</Filter>
-    </ClInclude>
-    <ClInclude Include="CardThirteen.h">
       <Filter>Cards</Filter>
     </ClInclude>
     <ClInclude Include="CardTwelve.h">

@@ -5,6 +5,14 @@
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
 
+#include "RollDiceAction.h"
+//#include "CopyAction.h"
+// #include "EditAction.h"
+// #include "DeleteAction.h"
+// #include "SaveAction.h"
+// #include "OpenAction.h"
+// #include "InputDiceAction.h"
+// #include "NewGameAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -22,6 +30,7 @@ Input* ApplicationManager::GetInput() const
 {
     return pIn;
 }
+
 Output* ApplicationManager::GetOutput() const
 {
     return pOut;
@@ -46,9 +55,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 {
     Action* pAct = NULL;
 
-    //TODO: Add a case for EACH Action type in the Design mode or Play mode, Do not add the "Cancel" action
     switch (ActType)
     {
+        // --- Design Mode Actions ---
     case ADD_ELEVATOR:
         pAct = new AddElevatorAction(this);
         break;
@@ -57,30 +66,55 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new AddCardAction(this);
         break;
 
-	case COPY_CARD:
-		break;
+    case COPY_CARD:
+        //pAct = new CopyAction(this);
+        break;
 
-	case CUT_CARD:
-		break;
+    case EDIT_CARD:
+        // pAct = new EditAction(this);
+        break;
 
-	case PASTE_CARD:
-		break;
+    case DELETE_GAME_OBJECT:
+        // pAct = new DeleteAction(this);
+        break;
 
-	case EDIT_CARD:
-		break;
+    case SAVE_GRID:
+        // pAct = new SaveAction(this);
+        break;
+
+    case OPEN_GRID:
+        // pAct = new OpenAction(this);
+        break;
 
     case TO_PLAY_MODE:
         pOut->CreatePlayModeToolBar();
         pGrid->SetClipboard(NULL);
         break;
 
+        // --- Play Mode Actions ---
+    case ROLL_DICE:
+        pAct = new RollDiceAction(this);
+        break;
+
+    case INPUT_DICE_VALUE:
+        // pAct = new InputDiceAction(this);
+        break;
+
+    case NEW_GAME:
+        // pAct = new NewGameAction(this);
+        break;
+
     case TO_DESIGN_MODE:
         pOut->CreateDesignModeToolBar();
         break;
 
+        // --- No-Action / Click Areas ---
+    case CANCEL:
     case EXIT:
         break;
 
+    case EMPTY:
+    case GRID_AREA:
     case STATUS:
         return;
     }

@@ -2,16 +2,38 @@
 #include "Player.h"
 #include <cstdlib>
 
-Elevator::Elevator(const CellPosition& elevatorPos)
-    : GameObject(elevatorPos)
+Elevator::Elevator(const CellPosition& elevatorPos): GameObject(elevatorPos)
 {
-    targetElevatorsCells = new Cell* [4];
+    targetElevatorsCells = new Cell * [4];
+    for (int i = 0; i < 4; i++)
+    {
+        targetElevatorsCells[i] = NULL;
+    }
     actualNumofConnectedElevators = 0;
+    groupNo = -1;
     gameObjectCell = NULL;
 } 
 
 Elevator::~Elevator()
 {
+    if (targetElevatorsCells != NULL)
+    {
+        delete[] targetElevatorsCells;
+        targetElevatorsCells = NULL;
+    }
+}
+
+void Elevator::AddTargetElevatorCell(Cell* c)
+{
+    if (c == NULL || actualNumofConnectedElevators >= 4)
+        return;
+    //to check (already exist before)
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        if (targetElevatorsCells[i] == c)
+            return;
+    }
+    targetElevatorsCells[actualNumofConnectedElevators++] = c;
 }
 
 void Elevator::Draw(Output* pOut) const
@@ -47,6 +69,31 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     // Review the "pGrid" functions and decide which function can be used for that
 
 }
+void Elevator::Save(ofstream& OutFile)
+{
+    // Format: Elevator_cell Num_Connected
+    int mycellnum;
+    if (gameObjectCell != NULL) {
+        mycellnum = gameObjectCell->GetCellPosition().GetCellNum();
+    }
+    else {
+        mycellnum = position.GetCellNum();
+    }
+    OutFile << mycellnum << " " << actualNumofConnectedElevators;
+    // Target_1_cell Target_2_cell ...
+
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        if (targetElevatorsCells[i] != NULL)
+        {
+            OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
+        }
+    }
+    OutFile << "\n";
+}
+void Elevator::Load(ifstream& InFile)
+{
+}
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
@@ -54,7 +101,7 @@ int Elevator::getActualNumofConnectedElevators() const
 
 const Cell** Elevator::getTargetElevatorsCells() const
 {
-    return targetElevatorsCells;
+    return (const Cell**)targetElevatorsCells;
 }
 
 //TODO: Complete all other class functions

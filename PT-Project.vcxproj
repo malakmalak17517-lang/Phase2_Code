@@ -143,7 +143,6 @@
     <ClCompile Include="CardSeven.cpp" />
     <ClCompile Include="CardSix.cpp" />
     <ClCompile Include="CardTen.cpp" />
-    <ClCompile Include="CardThirteen.cpp" />
     <ClCompile Include="CardThree.cpp" />
     <ClCompile Include="CardTwelve.cpp" />
     <ClCompile Include="CardTwo.cpp" />
@@ -213,7 +212,6 @@
     <ClInclude Include="CardSeven.h" />
     <ClInclude Include="CardSix.h" />
     <ClInclude Include="CardTen.h" />
-    <ClInclude Include="CardThirteen.h" />
     <ClInclude Include="CardThree.h" />
     <ClInclude Include="CardTwelve.h" />
     <ClInclude Include="CardTwo.h" />

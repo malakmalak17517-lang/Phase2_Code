@@ -69,8 +69,8 @@ ActionType Input::GetUserAction() const
 			case ITM_ELEVATOR: return ADD_ELEVATOR;
 			case ITM_CARD: return ADD_CARD;
 			case ITM_COPY_CARD: return COPY_CARD;
-			case ITM_CUT_CARD: return CUT_CARD;
-			case ITM_PASTE_CARD: return PASTE_CARD;
+			//case ITM_CUT_CARD: return CUT_CARD;
+			//case ITM_PASTE_CARD: return PASTE_CARD;
 			case ITM_EDIT_CARD: return EDIT_CARD;
 			case ITM_DELETE_GAME_OBJECT: return DELETE_GAME_OBJECT;
 			case ITM_SAVE_GRID: return SAVE_GRID;
