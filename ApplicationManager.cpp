@@ -11,7 +11,7 @@
 #include "DeleteGameObjectAction.h"
 #include "SaveGridAction.h"
 // #include "OpenGridAction.h"
-// #include "InputDiceAction.h"
+#include "InputDiceAction.h"
 // #include "NewGameAction.h"
 
 ApplicationManager::ApplicationManager()
@@ -97,7 +97,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
     case INPUT_DICE_VALUE:
-        // pAct = new InputDiceAction(this);
+        pAct = new InputDiceAction(this);
         break;
 
     case NEW_GAME:

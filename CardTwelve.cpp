@@ -49,10 +49,10 @@ void CardTwelve::Apply(Grid* pGrid, Player* pPlayer) {
 
 	if (owner == nullptr) {
 		if (pPlayer->GetWallet() < price) {
-			pGrid->PrintErrorMessage("You have reached a card but you don't have enough coins to buy it. Click to continue ...");
+			pGrid->PrintErrorMessage("You have reached a station but you don't have enough coins to buy it. Click to continue ...");
 			return;
 		}
-		pOut->PrintMessage("You have reached Card 12, Do you want to buy it (y/n)");
+		pOut->PrintMessage("you have reached a station. Do you want to buy it? y/n");
 		string answer = pIn->GetString(pOut);
 		if (answer == "y" || answer == "Y")
 		{
@@ -66,10 +66,11 @@ void CardTwelve::Apply(Grid* pGrid, Player* pPlayer) {
 	if (owner == pPlayer) {
 		return;
 	}
-	pGrid->PrintErrorMessage("You have reached Card 12, you will go to the first cell of the group. Click to continue ...");
-	Card* fcard = pGrid->GetFirstCardWithNumber(12);
-	pGrid->UpdatePlayerCell(pPlayer, fcard->GetPosition());
-
+	pGrid->PrintErrorMessage("you have reached a bought station. Click any key to continue...");
+	Card* fcard = pGrid->GetFirstCardWithNumber(cardNumber);
+	if (fcard != nullptr) {
+		pGrid->UpdatePlayerCell(pPlayer, fcard->GetPosition());
+	}
 }
 void CardTwelve::Save(ofstream& OutFile)
 {
