@@ -199,7 +199,7 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 {
 	playersInfo += "P" + to_string(playerNum) + "(" ;
 	playersInfo += to_string(wallet) + ", ";
-	playersInfo += to_string(turnCount) + ")";
+	playersInfo += to_string(stepCount) + ")";
 }
 void Player::Reset(Cell* startCell)
 {
