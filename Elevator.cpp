@@ -17,11 +17,43 @@ Elevator::Elevator(const CellPosition& elevatorPos): GameObject(elevatorPos)
 
 Elevator::~Elevator()
 {
+    // Tell every connected game object to forget cell
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        if (targetElevatorsCells[i] == NULL)
+            continue;
+
+        GameObject* pOther = targetElevatorsCells[i]->GetGameObject();
+        if (pOther != NULL && pOther != this)
+            pOther->RemoveTargetElevatorCell(gameObjectCell);
+    }
+
     if (targetElevatorsCells != NULL)
     {
         delete[] targetElevatorsCells;
         targetElevatorsCells = NULL;
     }
+}
+
+void Elevator::RemoveTargetElevatorCell(Cell* c)
+{
+	if (c == NULL)
+		return;
+	for (int i = 0; i < actualNumofConnectedElevators; i++)
+	{
+		if (targetElevatorsCells[i] == c)
+		{
+			targetElevatorsCells[i] = NULL;
+			// Shift remaining cells to fill the gap
+			for (int j = i; j < actualNumofConnectedElevators - 1; j++)
+			{
+				targetElevatorsCells[j] = targetElevatorsCells[j + 1];
+			}
+			targetElevatorsCells[actualNumofConnectedElevators - 1] = NULL;
+			actualNumofConnectedElevators--;
+			break;
+		}
+	}
 }
 
 void Elevator::AddTargetElevatorCell(Cell* c)
