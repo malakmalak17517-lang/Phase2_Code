@@ -162,7 +162,7 @@ void AddCardAction::Execute()
 		pCard = new CardEleven(cardPosition);
 		break;
 	case 12:
-		//pCard = new CardTwelve(cardPosition);
+		pCard = new CardTwelve(cardPosition);
 		break;
 	}
 

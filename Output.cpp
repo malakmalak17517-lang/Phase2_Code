@@ -170,6 +170,13 @@ void Output::PrintMessage(string msg) const
 //Done //6 //M.M
 void Output::PrintPlayersInfo(string info)
 {
+
+	//clearing the old info
+	pWind->SetPen(UI.ToolBarColor, 1);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->DrawRectangle(UI.width / 2, 0, UI.width, UI.ToolBarHeight);
+
+
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
 	pWind->DrawString((UI.width / 2 + 10), 0 + 15, info);
