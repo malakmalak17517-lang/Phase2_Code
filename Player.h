@@ -32,6 +32,9 @@ public:
 	int GetTurnCount() const;		// A getter for the turnCount
 
 	///TODO: You can add setters and getters for data members here (if needed)
+	//Malak : added a getter
+	int GetPlayerNumber() const;
+	
 	int GetStepCount()const;
 	void SetStepCount(int n);
 	int GetSkipTurns() const;

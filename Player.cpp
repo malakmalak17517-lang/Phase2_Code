@@ -48,6 +48,10 @@ int Player::GetTurnCount() const
 	return turnCount;
 }
 
+int Player::GetPlayerNumber() const
+{  return playerNum; 
+}
+
 int Player::GetStepCount() const
 {
 	return stepCount;
@@ -179,7 +183,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	if (endPos.GetCellNum() ==99) {
 		pGrid->SetEndGame(true);
 	}
-}
+} 
 
 void Player::AppendPlayerInfo(string & playersInfo) const
 {
