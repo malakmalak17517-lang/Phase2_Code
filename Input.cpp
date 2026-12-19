@@ -12,7 +12,7 @@ void Input::GetPointClicked(int &x, int &y) const
 	pWind->WaitMouseClick(x, y);
 }
 
-string Input::GetSrting(Output *pO) const 
+string Input::GetString(Output *pO) const 
 {
 	string Label;
 	char Key;
@@ -34,7 +34,7 @@ string Input::GetSrting(Output *pO) const
 
 int Input::GetInteger(Output *pO) const 
 {
-	string str = GetSrting(pO);
+	string str = GetString(pO);
 	if (str.empty())
 		return 0;
 

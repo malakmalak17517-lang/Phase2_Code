@@ -12,6 +12,10 @@ void Card::Draw(Output* pOut) const
     pOut->DrawCell(position, cardNumber);
 }
 
+void Card::ReadCardParameters(Grid* pGrid)
+{
+}
+
 int Card::getcardNumber() const
 {
     return cardNumber;
