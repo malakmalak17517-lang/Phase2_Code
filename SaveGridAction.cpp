@@ -1,0 +1,41 @@
+#include "SaveGridAction.h"
+#include "Grid.h"
+#include "fstream"
+
+SaveGridAction::SaveGridAction(ApplicationManager* pApp) : Action(pApp)
+{
+	// The constructor initializes the ApplicationManager pointer data member
+}
+
+SaveGridAction::~SaveGridAction()
+{
+}
+
+void SaveGridAction::ReadActionParameters(Grid* pGrid)
+{
+	Output* pOut = pGrid->GetOutput();
+	Input* pIn = pGrid->GetInput();
+	pOut->PrintMessage("Enter the filename to save the grid: ");
+	filename = pIn->GetString(pOut);
+	pOut->ClearStatusBar();
+	filename += ".txt";
+}
+
+void SaveGridAction::Execute()
+{
+	Grid* pGrid = pManager->GetGrid();
+	ReadActionParameters(pGrid);
+	auto status = ios::in | ios::out | ios::trunc;
+	// Open the file for writing
+	ofstream outFile(filename.c_str(), status);
+	if (outFile.fail())
+	{
+		pGrid->GetOutput()->PrintMessage("Error: Unable to open file for writing.");
+		return;
+	}
+	// Save the grid state to the file
+	pGrid->SaveAll(outFile, ELEVATOR);
+	pGrid->SaveAll(outFile, CARD);
+	outFile.close();
+	pGrid->GetOutput()->PrintMessage("Grid saved successfully to " + filename);
+}

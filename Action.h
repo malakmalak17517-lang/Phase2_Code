@@ -7,7 +7,6 @@
 class Action
 {
 protected:
-
 	ApplicationManager *pManager;	// Actions needs ApplicationManager to do their job
 
 public:

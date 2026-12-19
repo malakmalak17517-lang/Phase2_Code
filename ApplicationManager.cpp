@@ -56,6 +56,19 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case ADD_CARD:
         pAct = new AddCardAction(this);
         break;
+
+	case COPY_CARD:
+		break;
+
+	case CUT_CARD:
+		break;
+
+	case PASTE_CARD:
+		break;
+
+	case EDIT_CARD:
+		break;
+
     case TO_PLAY_MODE:
         pOut->CreatePlayModeToolBar();
         pGrid->SetClipboard(NULL);
