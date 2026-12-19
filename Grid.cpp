@@ -54,6 +54,7 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
 {
     if (pos.IsValidCell())
     {
+		delete CellList[pos.VCell()][pos.HCell()]->GetGameObject();
         CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL);
     }
 }

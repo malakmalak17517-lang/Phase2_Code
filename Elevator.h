@@ -20,7 +20,7 @@ public:
 
     const Cell** getTargetElevatorsCells() const;
     int getActualNumofConnectedElevators() const;
-
+    virtual void RemoveTargetElevatorCell(Cell* c) override;
 
     virtual void Draw(Output* pOut) const override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;

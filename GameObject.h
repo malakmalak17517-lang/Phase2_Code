@@ -28,7 +28,7 @@ public:
     // Polymorphic Virtual Routines
     virtual void Draw(Output* pOut) const = 0;
     virtual void Apply(Grid* pGrid, Player* pPlayer) = 0;
-    
+    virtual void RemoveTargetElevatorCell(Cell* c) {}
     // File I/O Serialization
     virtual void Save(ofstream & OutFile) = 0;
     virtual void Load(ifstream & InFile) = 0;
