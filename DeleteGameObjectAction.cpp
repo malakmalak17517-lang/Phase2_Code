@@ -1,6 +1,7 @@
 #include "DeleteGameObjectAction.h"
 #include "Grid.h"
 #include "Card.h"
+// done
 DeleteGameObjectAction::DeleteGameObjectAction(ApplicationManager* pApp) : Action(pApp)
 {
 	// The constructor initializes the ApplicationManager pointer data member

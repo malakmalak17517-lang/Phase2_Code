@@ -138,7 +138,25 @@ Player* Grid::GetNextPlayer() const
 
 Player* Grid::GetPlayerUsingNum(int num) const
 {
-    return PlayerList[num-1];
+    if (num < 1 || num > MaxPlayerCount)
+        return NULL;
+    return PlayerList[num - 1];
+}
+// added
+int Grid::GetObjectCount(ObjectType ObT) const
+{
+    int count = 0;
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            if (ObT == ELEVATOR && dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject()))
+                count++;
+            else if (ObT == CARD && dynamic_cast<Card*>(CellList[i][j]->GetGameObject()))
+                count++;
+        }
+    }
+    return count;
 }
 
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)

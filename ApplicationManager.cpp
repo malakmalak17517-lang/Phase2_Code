@@ -10,9 +10,9 @@
 #include "EditCardAction.h"
 #include "DeleteGameObjectAction.h"
 #include "SaveGridAction.h"
-// #include "OpenGridAction.h"
+#include "OpenGridAction.h"
 #include "InputDiceAction.h"
-// #include "NewGameAction.h"
+#include "NewGameAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -57,7 +57,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 
     switch (ActType)
     {
-        // --- Design Mode Actions ---
+        //design Mode Actions
     case ADD_ELEVATOR:
         pAct = new AddElevatorAction(this);
         break;
@@ -83,7 +83,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
     case OPEN_GRID:
-        // pAct = new OpenGridAction(this);
+        pAct = new OpenGridAction(this);
         break;
 
     case TO_PLAY_MODE:
@@ -91,7 +91,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pGrid->SetClipboard(NULL);
         break;
 
-        // --- Play Mode Actions ---
+        //Play mode Actions
     case ROLL_DICE:
         pAct = new RollDiceAction(this);
         break;
@@ -108,7 +108,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pOut->CreateDesignModeToolBar();
         break;
 
-        // --- No-Action / Click Areas ---
+        //Click Areas 
     case CANCEL:
     case EXIT:
         break;

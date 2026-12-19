@@ -1,5 +1,6 @@
 #include "CopyCardAction.h"
 #include "Grid.h"
+// done
 CopyCardAction::CopyCardAction(ApplicationManager* pApp) : Action(pApp)
 {
 	// The constructor initializes the ApplicationManager pointer data member

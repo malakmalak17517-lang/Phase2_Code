@@ -12,6 +12,7 @@ Elevator::Elevator(const CellPosition& elevatorPos): GameObject(elevatorPos)
     actualNumofConnectedElevators = 0;
     groupNo = -1;
     gameObjectCell = NULL;
+    numConnected = 0;
 } 
 
 Elevator::~Elevator()
@@ -145,7 +146,6 @@ void Elevator::Load(ifstream& InFile)
 	for (int i = 0; i < numConnected; i++)
 	{
 		InFile >> targetCellNum[i];
-		
 	}
 }
 
@@ -154,7 +154,12 @@ void Elevator::LinkTarget(Grid* pGrid)
 	for (int i = 0; i < numConnected; i++)
 	{
 		CellPosition targetPos = CellPosition::GetCellPositionFromNum(targetCellNum[i]);
-		AddTargetElevatorCell(pGrid->GetCell(targetPos));
+        if (targetPos.IsValidCell())
+        {
+            Cell* pTargetCell = pGrid->GetCell(targetPos);
+            if (pTargetCell != NULL)
+                AddTargetElevatorCell(pTargetCell);
+        }
 	}
 }
 

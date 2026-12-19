@@ -1,7 +1,7 @@
 #include "SaveGridAction.h"
 #include "Grid.h"
 #include "fstream"
-
+// done
 SaveGridAction::SaveGridAction(ApplicationManager* pApp) : Action(pApp)
 {
 	// The constructor initializes the ApplicationManager pointer data member
@@ -35,7 +35,9 @@ void SaveGridAction::Execute()
 		return;
 	}
 	// Save the grid state to the file
+	outFile << pGrid->GetObjectCount(ELEVATOR) << "\n";
 	pGrid->SaveAll(outFile, ELEVATOR);
+	outFile << pGrid->GetObjectCount(CARD) << "\n";
 	pGrid->SaveAll(outFile, CARD);
 	outFile.close();
 	pGrid->GetOutput()->PrintMessage("Grid saved successfully to " + filename);

@@ -45,7 +45,7 @@ public:
 
     void SetEndGame(bool endGame);
     bool GetEndGame() const;
-
+    int GetObjectCount(ObjectType ObT) const;
     ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
 
     Card* GetFirstCardWithNumber(int cardNum) const;

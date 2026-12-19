@@ -1,6 +1,7 @@
 #include "OpenGridAction.h"
+// done
 #include "Grid.h"
-#include "fstream"
+#include <fstream>
 #include "Elevator.h"
 #include "Card.h"
 #include "CardOne.h"
@@ -59,13 +60,19 @@ void OpenGridAction::Execute()
 	// Load the grid state from the file
 	int numElevators;
 	inFile >> numElevators;
+	Elevator** loadedElevators = new Elevator * [numElevators];
 	for (int i = 0; i < numElevators; i++)
 	{
-		Elevator* pElevator = new Elevator(CellPosition::GetCellPositionFromNum(0)); // Temporary position, will be updated in Load
+		Elevator* pElevator = new Elevator(CellPosition::GetCellPositionFromNum(1));
 		pElevator->Load(inFile);
 		pGrid->AddObjectToCell(pElevator);
-		pElevator->LinkTarget(pGrid);
+		loadedElevators[i] = pElevator;
 	}
+	for (int i = 0; i < numElevators; i++)
+	{
+		loadedElevators[i]->LinkTarget(pGrid);
+	}
+	delete[] loadedElevators;
 
 	int numCards;
 	inFile >> numCards;
