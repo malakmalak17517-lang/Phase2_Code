@@ -5,7 +5,7 @@
 
 #include <time.h> // used to in srand to generate random numbers with different seed
 
-RollDiceAction::RollDiceAction(ApplicationManager *pApp) : Action(pApp)
+RollDiceAction::RollDiceAction(ApplicationManager* pApp) : Action(pApp)
 {
 }
 
@@ -50,7 +50,14 @@ void RollDiceAction::Execute()
 	// 4- Move the currentPlayer using function Move of class player
 	pPlayer->Move(pGrid, diceNumber);
 	// 5- Advance the current player number of pGrid======
-	pGrid->AdvanceCurrentPlayer();
+	if (pPlayer->GetExtraTurnImmediate()) // card 4 == true 
+	{
+		pPlayer->SetExtraTurnImmediate(false);
+	}
+	else
+	{
+		pGrid->AdvanceCurrentPlayer();
+	}
 	return;
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 

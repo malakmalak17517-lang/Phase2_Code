@@ -54,8 +54,8 @@ public:
 
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
-
-
+    Player* GetNextPlayer() const;
+    Player* GetPlayerUsingNum(int num)const;
     // Search Operations
     Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not
     Card* HasCard(const CellPosition& pos) const;           // Checks if CellPosition has a Card. Returns pointer if Card, or NULL if not

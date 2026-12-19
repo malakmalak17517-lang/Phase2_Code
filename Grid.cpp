@@ -126,6 +126,16 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
+Player* Grid::GetNextPlayer() const
+{
+    return PlayerList[(currPlayerNumber+1)%MaxPlayerCount];
+}
+
+Player* Grid::GetPlayerUsingNum(int num) const
+{
+    return PlayerList[num-1];
+}
+
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
