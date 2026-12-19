@@ -67,23 +67,23 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
     case COPY_CARD:
-        //pAct = new CopyAction(this);
+        pAct = new CopyCardAction(this);
         break;
 
     case EDIT_CARD:
-        // pAct = new EditAction(this);
+        pAct = new EditCardAction(this);
         break;
 
     case DELETE_GAME_OBJECT:
-        // pAct = new DeleteAction(this);
+        pAct = new DeleteGameObjectAction(this);
         break;
 
     case SAVE_GRID:
-        // pAct = new SaveAction(this);
+        pAct = new SaveGridAction(this);
         break;
 
     case OPEN_GRID:
-        // pAct = new OpenAction(this);
+        // pAct = new OpenGridAction(this);
         break;
 
     case TO_PLAY_MODE:

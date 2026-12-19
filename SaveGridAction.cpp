@@ -11,8 +11,9 @@ SaveGridAction::~SaveGridAction()
 {
 }
 
-void SaveGridAction::ReadActionParameters(Grid* pGrid)
+void SaveGridAction::ReadActionParameters()
 {
+	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 	pOut->PrintMessage("Enter the filename to save the grid: ");
@@ -24,7 +25,7 @@ void SaveGridAction::ReadActionParameters(Grid* pGrid)
 void SaveGridAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
-	ReadActionParameters(pGrid);
+	ReadActionParameters();
 	auto status = ios::in | ios::out | ios::trunc;
 	// Open the file for writing
 	ofstream outFile(filename.c_str(), status);

@@ -9,8 +9,9 @@ CopyCardAction::~CopyCardAction()
 {
 }
 
-void CopyCardAction::ReadActionParameters(Grid* pGrid)
+void CopyCardAction::ReadActionParameters()
 {
+	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 
@@ -22,7 +23,7 @@ void CopyCardAction::ReadActionParameters(Grid* pGrid)
 void CopyCardAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
-	ReadActionParameters(pGrid);
+	ReadActionParameters();
 
 	// Check if there is a card at the clicked position
 	Card* pCard = pGrid->HasCard(cardPosition);

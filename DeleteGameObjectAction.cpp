@@ -10,8 +10,9 @@ DeleteGameObjectAction::~DeleteGameObjectAction()
 {
 }
 
-void DeleteGameObjectAction::ReadActionParameters(Grid* pGrid)
+void DeleteGameObjectAction::ReadActionParameters()
 {
+	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 	pOut->PrintMessage("Click on the object you want to delete");
@@ -22,7 +23,7 @@ void DeleteGameObjectAction::ReadActionParameters(Grid* pGrid)
 void DeleteGameObjectAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
-	ReadActionParameters(pGrid);
+	ReadActionParameters();
 	// Check if there is a game object at the clicked position
 	Card* pCard = pGrid->HasCard(objectPosition);
 	Elevator* pElevator = pGrid->HasElevator(objectPosition);

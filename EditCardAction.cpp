@@ -11,8 +11,9 @@ EditCardAction::~EditCardAction()
 {
 }
 
-void EditCardAction::ReadActionParameters(Grid* pGrid)
+void EditCardAction::ReadActionParameters()
 {
+	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 
@@ -24,7 +25,7 @@ void EditCardAction::ReadActionParameters(Grid* pGrid)
 void EditCardAction	::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
-	ReadActionParameters(pGrid);
+	ReadActionParameters();
 
 	// Check if there is a card at the clicked position
 	Card* pCard = pGrid->HasCard(cardPosition);

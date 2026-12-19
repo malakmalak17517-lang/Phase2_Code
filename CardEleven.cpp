@@ -70,7 +70,7 @@ void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
         }
 
         pOut->PrintMessage("You have reached a card. Do you want to buy it? y/n");
-        string answer = pIn->GetSrting(pOut);
+        string answer = pIn->GetString(pOut);
        
 
         if (answer == "y" || answer == "Y")

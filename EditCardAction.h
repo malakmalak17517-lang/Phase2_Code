@@ -6,7 +6,7 @@ private:
 	CellPosition cardPosition; // Position of the card to be edited
 public:
 	EditCardAction(ApplicationManager* pApp);
-	virtual void ReadActionParameters(Grid* pGrid);
+	virtual void ReadActionParameters();
 	virtual void Execute();
 	~EditCardAction();
 };
