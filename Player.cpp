@@ -141,7 +141,7 @@ void Player::ClearDrawing(Output* pOut) const
 
 // ====== Game Functions ======
 
-void Player::Move(Grid* pGrid, int diceNumber)
+void Player::Move(Grid* pGrid, int diceNumber, bool paidInputDice)
 {
 	//almost done, just need to add the apply function number 6 (malak)
 
@@ -163,7 +163,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 		turnCount = 0;
 		return;
 	}
-	if (wallet == 0)
+	if (wallet == 0 && !paidInputDice)
 	{
 		pGrid->PrintErrorMessage("You have 0 coins! You cannot move until wallet recharge turn. Click to continue...");
 		return;
