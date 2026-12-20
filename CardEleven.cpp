@@ -69,7 +69,7 @@ void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
         pOut->PrintMessage("You have reached a card. Do you want to buy it? y/n");
         string answer = pIn->GetString(pOut);
 
-        if (!answer.empty() && (answer[0] == 'y' || answer[0] == 'Y')) // check first char in case of extra spaces
+        if  (answer == "y" || answer == "Y")
         {
             pPlayer->SetWallet(pPlayer->GetWallet() - price);
             owner = pPlayer;             // the whole group is his now as he is a static member
