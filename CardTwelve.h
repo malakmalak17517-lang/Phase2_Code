@@ -12,6 +12,7 @@ class CardTwelve : public Card
 public:
     CardTwelve(const CellPosition& pos);
     ~CardTwelve();
+	virtual void ResetPriceEntered(); // allow editing price again
 	virtual void PrepareForEdit() override;
 	virtual bool HasParameters() const override;
     virtual void Draw(Output* pOut) const override;
@@ -22,6 +23,6 @@ public:
     static void ResetOwnership();//it is static as we need to use it without creating an object of the class
     static bool savedInFile;        // was the price written in the file already?};
     static void ResetSaveFlag();    // called before saving a grid
- 
+    
 
 };
