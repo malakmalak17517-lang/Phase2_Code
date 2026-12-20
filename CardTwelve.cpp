@@ -5,6 +5,7 @@
 Player* CardTwelve::owner = nullptr;
 int CardTwelve::price = 0;
 bool CardTwelve::priceEntered = false;
+bool CardTwelve::savedInFile = false;
 
 CardTwelve::CardTwelve(const CellPosition& pos) :Card(pos)  //constructor of CardTwelve class
 {
@@ -77,15 +78,35 @@ void CardTwelve::Apply(Grid* pGrid, Player* pPlayer) {
 }
 void CardTwelve::Save(ofstream& OutFile)
 {
-	OutFile << cardNumber << " " << position.GetCellNum() << " " << price << endl;
+	OutFile << cardNumber << " " << position.GetCellNum();
+
+	if (!savedInFile)                  // first card 12: write the price too
+	{
+		OutFile << " " << price;
+		savedInFile = true;
+	}
+
+	OutFile << endl;
 }
 void CardTwelve::Load(ifstream& InFile)
 {
-	InFile >> price;
-	priceEntered = true;
+	if (!priceEntered)                 // first card 12 in the file: read the price
+	{
+		InFile >> price;
+		priceEntered = true;
+	}
 }
 void CardTwelve::ResetOwnership()
 {
 	owner = nullptr;
+}
+void CardTwelve::ResetSaveFlag()
+{
+	savedInFile = false;
+}
+
+void CardTwelve::ResetPriceEntered()
+{
+	priceEntered = false;
 }
 

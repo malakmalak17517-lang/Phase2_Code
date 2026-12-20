@@ -8,7 +8,7 @@ class CardTwelve : public Card
     static Player* owner;   // owner of all card 12
     static int price;     // price of the group 
     static bool priceEntered;    // was the price entered before?
-    
+
 public:
     CardTwelve(const CellPosition& pos);
     ~CardTwelve();
@@ -18,5 +18,9 @@ public:
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
-	static void ResetOwnership();//it is static as we need to use it without creating an object of the class
+    static void ResetOwnership();//it is static as we need to use it without creating an object of the class
+    static bool savedInFile;        // was the price written in the file already?};
+    static void ResetSaveFlag();    // called before saving a grid
+    static void ResetPriceEntered(); // called before opening a grid
+
 };

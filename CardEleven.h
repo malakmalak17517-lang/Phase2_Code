@@ -9,6 +9,7 @@ class CardEleven : public Card
     static int price;          // price of the card
     static int fees;    // fees paid to the owner 
     static bool priceEntered;    // were price and fees entered before?
+	static bool savedInFile; //was the card saved in file before?
 
 public:
     CardEleven(const CellPosition& pos);
@@ -20,4 +21,5 @@ public:
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
    static void ResetOwnership();//it is static as we need to use it without creating an object of the class
+   static void ResetSaveFlag();
 };

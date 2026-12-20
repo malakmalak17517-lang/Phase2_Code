@@ -7,6 +7,7 @@ Player* CardEleven::owner = NULL;
 int CardEleven::price = 0;
 int CardEleven::fees = 0;
 bool CardEleven::priceEntered = false;
+bool CardEleven::savedInFile = false;
 
 CardEleven::CardEleven(const CellPosition& pos) : Card(pos)
 {
@@ -92,13 +93,24 @@ void CardEleven::Apply(Grid* pGrid, Player* pPlayer)
 
 void CardEleven::Save(ofstream& OutFile)
 {
-    OutFile << cardNumber << " " << position.GetCellNum() << " " << price << " " << fees << endl;
+    OutFile << cardNumber << " " << position.GetCellNum();
+
+    if (!savedInFile)                              // first card 11: write price and fees too
+    {
+        OutFile << " " << price << " " << fees;
+        savedInFile = true;
+    }
+
+    OutFile << endl;
 }
 
 void CardEleven::Load(ifstream& InFile)
 {
-    InFile >> price >> fees;
-    priceEntered = true; // price and fees were entered before
+    if (!priceEntered)                             // first card 11 in the file: read price and fees
+    {
+        InFile >> price >> fees;
+        priceEntered = true;
+    }
 }
 
 void CardEleven::ResetOwnership()
@@ -109,4 +121,8 @@ void CardEleven::ResetOwnership()
 void CardEleven::ResetPriceEntered()
 {
     priceEntered = false; // allow editing price and fees again
+}
+void CardEleven::ResetSaveFlag()
+{
+    savedInFile = false;
 }
