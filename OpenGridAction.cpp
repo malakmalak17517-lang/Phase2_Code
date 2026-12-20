@@ -81,23 +81,25 @@ void OpenGridAction::Execute()
 	inFile >> numCards;
 	for (int i = 0; i < numCards; i++)
 	{
-		int cardNum;
-		inFile >> cardNum;
+		int cardNum, cellNum;
+		inFile >> cardNum >> cellNum;
+		CellPosition pos = CellPosition::GetCellPositionFromNum(cellNum);
+
 		Card* pCard = nullptr;
 		switch (cardNum)
 		{
-		case 1: pCard = new CardOne(CellPosition::GetCellPositionFromNum(1)); break;
-		case 2: pCard = new CardTwo(CellPosition::GetCellPositionFromNum(1)); break;
-		case 3: pCard = new CardThree(CellPosition::GetCellPositionFromNum(1)); break;
-		case 4: pCard = new CardFour(CellPosition::GetCellPositionFromNum(1)); break;
-		case 5: pCard = new CardFive(CellPosition::GetCellPositionFromNum(1)); break;
-		case 6: pCard = new CardSix(CellPosition::GetCellPositionFromNum(1)); break;
-		case 7: pCard = new CardSeven(CellPosition::GetCellPositionFromNum(1)); break;
-		case 8: pCard = new CardEight(CellPosition::GetCellPositionFromNum(1)); break;
-		case 9: pCard = new CardNine(CellPosition::GetCellPositionFromNum(1)); break;
-		case 10: pCard = new CardTen(CellPosition::GetCellPositionFromNum(1)); break;
-		case 11: pCard = new CardEleven(CellPosition::GetCellPositionFromNum(1)); break;
-		case 12: pCard = new CardTwelve(CellPosition::GetCellPositionFromNum(1)); break;
+		case 1: pCard = new CardOne(pos); break;
+		case 2: pCard = new CardTwo(pos); break;
+		case 3: pCard = new CardThree(pos); break;
+		case 4: pCard = new CardFour(pos); break;
+		case 5: pCard = new CardFive(pos); break;
+		case 6: pCard = new CardSix(pos); break;
+		case 7: pCard = new CardSeven(pos); break;
+		case 8: pCard = new CardEight(pos); break;
+		case 9: pCard = new CardNine(pos); break;
+		case 10: pCard = new CardTen(pos); break;
+		case 11: pCard = new CardEleven(pos); break;
+		case 12: pCard = new CardTwelve(pos); break;
 		default: break;
 		}
 		if (pCard)
