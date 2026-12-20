@@ -24,12 +24,11 @@ void CardTwelve::Draw(Output* pOut) const
 }
 
 void CardTwelve::ReadCardParameters(Grid* pGrid) {
-	if (priceEntered) // price was entered before
+	if (priceEntered || pGrid == nullptr)
 		return;
 
 	Input* pIn = pGrid->GetInput();
 	Output* pOut = pGrid->GetOutput();
-
 	pOut->PrintMessage("Enter the price of the card...");
 	price = pIn->GetInteger(pOut);
 	while (price < 0) {
