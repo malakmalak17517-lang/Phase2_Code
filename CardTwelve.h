@@ -22,6 +22,6 @@ public:
     static void ResetOwnership();//it is static as we need to use it without creating an object of the class
     static bool savedInFile;        // was the price written in the file already?};
     static void ResetSaveFlag();    // called before saving a grid
-    static void ResetPriceEntered(); // called before opening a grid
+ 
 
 };
