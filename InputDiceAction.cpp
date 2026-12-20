@@ -80,7 +80,7 @@ void InputDiceAction::Execute()
 		// Deduct the cost from the player's wallet
 		pPlayer->SetWallet(pPlayer->GetWallet() - cost);
 		// Move the player by the dice number
-		pPlayer->Move(pGrid, diceNumber);
+		pPlayer->Move(pGrid, diceNumber, true);
 		//card 4 == true 
 		if (pPlayer->GetExtraTurnImmediate()) 
 		{
