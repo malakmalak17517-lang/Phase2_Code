@@ -82,7 +82,7 @@ void OpenGridAction::Execute()
 	for (int i = 0; i < numCards; i++)
 	{
 		int cardNum, cellNum;
-		inFile >> cardNum >> cellNum; // <--- ده السطر اللي كان ناقص
+		inFile >> cardNum >> cellNum;
 		CellPosition pos = CellPosition::GetCellPositionFromNum(cellNum);
 
 		Card* pCard = nullptr;
