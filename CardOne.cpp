@@ -9,6 +9,11 @@ CardOne::~CardOne()
 {
 }
 
+bool CardOne::HasParameters() const
+{
+	return true;
+}
+
 void CardOne::ReadCardParameters(Grid* pGrid)
 {
     if (pGrid == nullptr)

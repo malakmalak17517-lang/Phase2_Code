@@ -9,6 +9,11 @@ CardFive::~CardFive()
 {
 }
 
+bool CardFive::HasParameters() const
+{
+	return true;
+}
+
 void CardFive::ReadCardParameters(Grid* pGrid)
 {
     if (pGrid == nullptr)

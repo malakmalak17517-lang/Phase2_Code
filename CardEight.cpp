@@ -9,6 +9,11 @@ CardEight::~CardEight()
 {
 }
 
+bool CardEight::HasParameters() const
+{
+	return false;
+}
+
 void CardEight::ReadCardParameters(Grid* pGrid)
 {
 }

@@ -12,7 +12,8 @@ class CardTwelve : public Card
 public:
     CardTwelve(const CellPosition& pos);
     ~CardTwelve();
-    static void ResetPriceEntered();
+	virtual void PrepareForEdit() override;
+	virtual bool HasParameters() const override;
     virtual void Draw(Output* pOut) const override;
     virtual void ReadCardParameters(Grid* pGrid) override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;

@@ -15,6 +15,11 @@ CardTwelve::~CardTwelve()
 {
 }
 
+void CardTwelve::PrepareForEdit()
+{
+	ResetPriceEntered(); // allow editing price again
+}
+
 void CardTwelve::Draw(Output* pOut) const
 {
 	if (owner == nullptr)
@@ -22,6 +27,11 @@ void CardTwelve::Draw(Output* pOut) const
 	else
 		pOut->DrawCell(position, cardNumber, UI.PlayerColors[owner->GetPlayerNumber()]);
 
+}
+
+bool CardTwelve::HasParameters() const
+{
+	return true;
 }
 
 void CardTwelve::ReadCardParameters(Grid* pGrid) {
@@ -105,8 +115,4 @@ void CardTwelve::ResetSaveFlag()
 	savedInFile = false;
 }
 
-void CardTwelve::ResetPriceEntered()
-{
-	priceEntered = false;
-}
 

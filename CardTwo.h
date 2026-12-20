@@ -14,6 +14,7 @@ public:
     CardTwo(const CellPosition& pos);
     virtual ~CardTwo();
 
+	virtual bool HasParameters() const override;
     virtual void ReadCardParameters(Grid* pGrid) override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;
     virtual void Save(ofstream& OutFile) override;

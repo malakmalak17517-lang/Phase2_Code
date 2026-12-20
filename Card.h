@@ -11,8 +11,11 @@ protected :
 public:
     Card(const CellPosition & pos);
     virtual ~Card();
+    
+    virtual bool HasParameters() const = 0;
     virtual void Draw(Output* pOut) const override; 
     virtual void ReadCardParameters(Grid * pGrid);
     virtual int getcardNumber() const;
+    virtual void PrepareForEdit() {}
 
 };

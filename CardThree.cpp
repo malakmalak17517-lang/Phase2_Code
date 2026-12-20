@@ -9,6 +9,11 @@ CardThree::~CardThree()
 {
 }
 
+bool CardThree::HasParameters() const
+{
+	return false;
+}
+
 void CardThree::ReadCardParameters(Grid* pGrid)
 {
 }

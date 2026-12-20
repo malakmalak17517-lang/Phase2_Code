@@ -14,6 +14,8 @@ class CardEleven : public Card
 public:
     CardEleven(const CellPosition& pos);
     virtual ~CardEleven();
+	virtual bool HasParameters() const override;
+    virtual void PrepareForEdit() override;
     static void ResetPriceEntered();
     virtual void Draw(Output* pOut) const override;
     virtual void ReadCardParameters(Grid* pGrid) override;

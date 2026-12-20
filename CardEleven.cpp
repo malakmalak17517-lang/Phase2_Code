@@ -18,6 +18,16 @@ CardEleven::~CardEleven()
 {
 }
 
+void CardEleven::PrepareForEdit()
+{
+	ResetPriceEntered(); // allow editing price and fees again
+}
+
+bool CardEleven::HasParameters() const
+{
+    return true;
+}
+
 void CardEleven::Draw(Output* pOut) const
 {
     if (owner == nullptr)

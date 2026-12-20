@@ -9,6 +9,11 @@ CardSix::~CardSix()
 {
 }
 
+bool CardSix::HasParameters() const
+{
+	return true;
+}
+
 void CardSix::ReadCardParameters(Grid* pGrid)
 {
     if (pGrid == nullptr)

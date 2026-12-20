@@ -1,8 +1,7 @@
 #include "EditCardAction.h"
 #include "Grid.h"
 #include "Card.h"
-#include "CardEleven.h"
-#include "CardTwelve.h"
+
 
 EditCardAction::EditCardAction(ApplicationManager* pApp) : Action(pApp)
 {
@@ -25,34 +24,29 @@ void EditCardAction::ReadActionParameters()
 
 void EditCardAction::Execute()
 {
-	Grid* pGrid = pManager->GetGrid();
-	ReadActionParameters();
+    Grid* pGrid = pManager->GetGrid();
+    ReadActionParameters();
 
-	// 1. Validate that the clicked cell is inside the grid
-	if (!cardPosition.IsValidCell())
-	{
-		pGrid->GetOutput()->PrintMessage("Error: Invalid cell! Operation cancelled.");
-		return;
-	}
+    if (!cardPosition.IsValidCell())
+    {
+        pGrid->GetOutput()->PrintMessage("Error: Invalid cell! Operation cancelled.");
+        return;
+    }
 
-	// 2. Check if there is a card at the clicked position
-	Card* pCard = pGrid->HasCard(cardPosition);
-	if (pCard)
-	{
-		if (pCard->getcardNumber() == 11) // reset flag to edit static price and fees
-		{
-			CardEleven::ResetPriceEntered();
-		}
-		else if (pCard->getcardNumber() == 12) // reset flag to edit static price
-		{
-			CardTwelve::ResetPriceEntered();
-		}
+    Card* pCard = pGrid->HasCard(cardPosition);
+    if (pCard == NULL)
+    {
+        pGrid->GetOutput()->PrintMessage("Error: the selected cell does not contain a card. Operation cancelled.");
+        return;
+    }
 
-		pCard->ReadCardParameters(pGrid);
-		pGrid->GetOutput()->PrintMessage("Card updated successfully.");
-	}
-	else
-	{
-		pGrid->GetOutput()->PrintMessage("Error: the selected cell does not contain a card. Operation cancelled.");
-	}
+    if (!pCard->HasParameters())
+    {
+        pGrid->GetOutput()->PrintMessage("Error: this card has no values to edit. Operation cancelled.");
+        return;
+    }
+
+    pCard->PrepareForEdit();
+    pCard->ReadCardParameters(pGrid);
+    pGrid->GetOutput()->PrintMessage("Card updated successfully.");
 }

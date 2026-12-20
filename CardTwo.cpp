@@ -7,6 +7,12 @@ CardTwo::CardTwo(const CellPosition& pos) : Card(pos), walletAmount(0)
 CardTwo::~CardTwo() {
 
 }
+
+bool CardTwo::HasParameters() const
+{
+	return true;
+}
+
 void CardTwo::ReadCardParameters(Grid* pGrid)
 {
     if (pGrid == nullptr)

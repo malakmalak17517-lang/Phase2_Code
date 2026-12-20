@@ -9,6 +9,11 @@ CardFour::~CardFour()
 {
 }
 
+bool CardFour::HasParameters() const
+{
+	return false;
+}
+
 void CardFour::ReadCardParameters(Grid* pGrid)
 {
 }

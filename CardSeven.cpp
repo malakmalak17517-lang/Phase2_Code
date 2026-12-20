@@ -9,6 +9,11 @@ CardSeven::~CardSeven()
 {
 }
 
+bool CardSeven::HasParameters() const
+{
+	return false;
+}
+
 void CardSeven::ReadCardParameters(Grid* pGrid)
 {
 }
