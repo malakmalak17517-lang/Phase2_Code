@@ -105,8 +105,5 @@ void CardTwelve::ResetSaveFlag()
 	savedInFile = false;
 }
 
-void CardTwelve::ResetPriceEntered()
-{
-	priceEntered = false;
-}
+
 
